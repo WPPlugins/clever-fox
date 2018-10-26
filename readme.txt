@@ -1,0 +1,34 @@
+=== Clever Fox ===
+
+Contributors: nayrathemes
+Tags: startkit, section
+Requires at least: 4.0
+Tested up to: 4.9
+License: GPLv3 or later
+License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
+
+Enhance startkit WordPress Themes functionality.
+
+== Description ==
+
+The Clever Fox plugin adds sections functionality to the Startkit theme and Others Nayra's Themes.
+This plugin for only startkit themes. Clever Fox is a plugin build to enhance the functionality of WordPress Theme made by Nayra Themes.
+
+The Clever Fox plugin features include:
+
+- Premade Section with Dummy Data
+- One Click Data Installation
+- 3+ predefined content sections
+- Live content editing 
+- and many other features
+
+== License ==
+
+Clever Fox WordPress plugin, Copyright (C) 2018 Nayra Themes
+Clever Fox WordPress plugin is licensed under the GPL3 (https://www.gnu.org/licenses/gpl-3.0.en.html).
+
+
+== Changelog ==
+
+= 0.1 =
+* Submit Plugin to WP.org
