@@ -1,21 +1,9 @@
-
 <?php
 function startkit_slider_setting( $wp_customize ) {
 $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' : 'refresh';
 	/*=========================================
 	Slider Section Panel
 	=========================================*/
-	if ( class_exists( 'startkit_Hiding_Section' ) ) {
-		$wp_customize->add_section(
-			new startkit_Hiding_Section(
-				$wp_customize, 'slider_setting', array(
-					'title'          => esc_html__( 'Slider Section', 'startkit' ),
-					'panel'          => 'startkit_frontpage_sections',
-					'priority'       => apply_filters( 'startkit_section_priority', 1, 'slider_setting' ),
-				)
-			)
-		);
-	} else {
 		$wp_customize->add_section(
 			'slider_setting', array(
 				'title' => esc_html__( 'Slider Section', 'startkit' ),
@@ -23,10 +11,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 				'priority' => apply_filters( 'startkit_section_priority', 1, 'slider_setting' ),
 			)
 		);
-	}
-	
-	
-
 	// Slider Hide/ Show Setting // 
 	$wp_customize->add_setting( 
 		'hide_show_slider' , 
@@ -45,7 +29,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'type'        => 'ios', // light, ios, flat
 		) 
 	));
-	
 	// Background Image // 
     $wp_customize->add_setting( 
     	'slide_image' , 
@@ -87,7 +70,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 		)  
 	);
 	//slide description//
-	
 	$wp_customize->add_setting(
     	'slide_description',
     	array(
@@ -107,7 +89,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'type'           => 'textarea',
 		)  
 	);
-	
 	// button text
 	$wp_customize->add_setting(
     	'slide_btn_text',
@@ -157,11 +138,8 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			array(
 			'default' => '0.3',
 			'capability'     => 'edit_theme_options',
-			'transport'         => $selective_refresh,
-			
 		) 
 	);
-
 	$wp_customize->add_control( 
 	new Customizer_Range_Value_Control( $wp_customize, 'slider_opacity', 
 		array(
@@ -178,14 +156,8 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 		) ) 
 	);	
 }
-
-add_action( 'customize_register', 'startkit_slider_setting' );
-
-
-
-
+add_action( 'customize_register', 'startkit_slider_setting' );	
 // Customizer tabs
-
 function slider_manager_customize_register( $wp_customize ) {
 	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
 
@@ -228,10 +200,7 @@ function slider_manager_customize_register( $wp_customize ) {
 		);
 	}
 }
-
 add_action( 'customize_register', 'slider_manager_customize_register' );
-
-
 // slider selective refresh
 function startkit_home_slider_section_partials( $wp_customize ){
 
@@ -260,7 +229,6 @@ function startkit_home_slider_section_partials( $wp_customize ){
 	) );
 	
 	}
-
 add_action( 'customize_register', 'startkit_home_slider_section_partials' );
 
 // social icons
@@ -276,5 +244,4 @@ function home_section_slider_desc_render_callback() {
 function home_section_slider_button_render_callback() {
 	return get_theme_mod( 'slide_btn_text' );
 }
-
 ?>

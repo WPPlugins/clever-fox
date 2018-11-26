@@ -1,22 +1,9 @@
 <?php
 function startkit_service_setting( $wp_customize ) {
 $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' : 'refresh';
-
 	/*=========================================
 	Service Settings Section
 	=========================================*/
-	
-	if ( class_exists( 'startkit_Hiding_Section' ) ) {
-		$wp_customize->add_section(
-			new startkit_Hiding_Section(
-				$wp_customize, 'service_setting', array(
-					'title'          => esc_html__( 'Service Section', 'startkit' ),
-					'panel'          => 'startkit_frontpage_sections',
-					'priority'       => apply_filters( 'startkit_section_priority', 26, 'startkit_pricing' ),
-				)
-			)
-		);
-	} else {
 		$wp_customize->add_section(
 			'service_setting', array(
 				'title' => esc_html__( 'Service Section', 'startkit' ),
@@ -24,11 +11,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 				'panel' => 'startkit_frontpage_sections',
 			)
 		);
-	}
-	
-	
-	
-	// service Hide/ Show Setting // 
+		// service Hide/ Show Setting // 
 	$wp_customize->add_setting( 
 		'hide_show_service' , 
 			array(
@@ -48,8 +31,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	));
 	
 	// Service Header Section // 
-	
-	
 	// Service Title // 
 	$wp_customize->add_setting(
     	'service_title',
@@ -60,7 +41,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'transport'         => $selective_refresh,
 		)
 	);	
-	
 	$wp_customize->add_control( 
 		'service_title',
 		array(
@@ -81,7 +61,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'transport'         => $selective_refresh,
 		)
 	);	
-	
 	$wp_customize->add_control( 
 		'service_description',
 		array(
@@ -93,12 +72,9 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	);
 
 	// Service content Section // 
-	
-	
 	/**
 	 * Customizer Repeater for add service
 	 */
-	
 		$wp_customize->add_setting( 'service_contents', 
 			array(
 			 'sanitize_callback' => 'startkit_repeater_sanitize',
@@ -155,15 +131,10 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 					) 
 				) 
 			);
-	
-
-	
 }
 
 add_action( 'customize_register', 'startkit_service_setting' );
 ?>
-
-
 <?php
 // Customizer tabs
 
@@ -218,9 +189,7 @@ function startkit_servicess_customize_register( $wp_customize ) {
 add_action( 'customize_register', 'startkit_servicess_customize_register' );
 
 // service selective refresh
-function startkit_home_service_section_partials( $wp_customize ){
-
-	
+function startkit_home_service_section_partials( $wp_customize ){	
 	// service title
 	$wp_customize->selective_refresh->add_partial( 'service_title', array(
 		'selector'            => '#services .section-header h2',
@@ -240,7 +209,6 @@ function startkit_home_service_section_partials( $wp_customize ){
 		'selector'            => '#services .servicesss',
 		'settings'            => 'service_contents',
 		'render_callback'  => 'home_section_service_contents_render_callback',
-	
 	) );
 	
 	}
@@ -251,13 +219,10 @@ add_action( 'customize_register', 'startkit_home_service_section_partials' );
 function home_section_service_title_render_callback() {
 	return get_theme_mod( 'service_title' );
 }
-
-
 // service description
 function home_section_service_desc_render_callback() {
 	return get_theme_mod( 'service_description' );
 }
-
 // service content
 function home_section_service_contents_render_callback() {
 	$service_contents =  get_theme_mod( 'service_contents' );

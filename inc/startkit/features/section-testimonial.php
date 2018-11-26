@@ -4,18 +4,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	/*=========================================
 	Testimonial Section Panel
 	=========================================*/
-	if ( class_exists( 'startkit_Hiding_Section' ) ) {
-		$wp_customize->add_section(
-			new startkit_Hiding_Section(
-				$wp_customize, 'testimonial_setting', array(
-					'title'          => esc_html__( 'Testimonial Section', 'startkit' ),
-					'panel'          => 'startkit_frontpage_sections',
-					'priority'       => apply_filters( 'startkit_section_priority', 32, 'startkit_Testimonial' ),
-					'hiding_control' => 'startkit_testimonial_hide',
-				)
-			)
-		);
-	} else {
 		$wp_customize->add_section(
 			'testimonial_setting', array(
 				'title' => esc_html__( 'Testimonial Section', 'startkit' ),
@@ -23,14 +11,9 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 				'priority' => apply_filters( 'startkit_section_priority', 32, 'startkit_Testimonial' ),
 			)
 		);
-	}
-
-	
-	/*=========================================
+		/*=========================================
 	Testimonial Settings Section
 	=========================================*/
-	
-	
 	$wp_customize->add_setting( 
 		'hide_show_testimonial' , 
 			array(
@@ -38,7 +21,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'capability'     => 'edit_theme_options',
 		) 
 	);
-	
 	$wp_customize->add_control( new Customizer_Toggle_Control( $wp_customize, 
 	'hide_show_testimonial', 
 		array(
@@ -48,13 +30,10 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'type'        => 'ios', // light, ios, flat
 		) 
 	));
-	
 	/*=========================================
 	Testimonial Header Section
 	=========================================*/
 	// Testimonial Header Section // 
-	
-	
 	// Testimonial Title // 
 	$wp_customize->add_setting(
     	'testimonial_title',
@@ -65,7 +44,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'transport'         => $selective_refresh,
 		)
 	);	
-	
 	$wp_customize->add_control( 
 		'testimonial_title',
 		array(
@@ -75,7 +53,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'type'           => 'text',
 		)  
 	);
-	
 	// Testimonial Description // 
 	$wp_customize->add_setting(
     	'testimonial_description',
@@ -86,7 +63,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'transport'         => $selective_refresh,
 		)
 	);	
-	
 	$wp_customize->add_control( 
 		'testimonial_description',
 		array(
@@ -96,10 +72,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'type'           => 'textarea',
 		)  
 	);
-	
 	// Testimonial Content Section // 
-	
-	
 	/**
 	 * Customizer Repeater for add Testimonial
 	 */
@@ -136,7 +109,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			 )
 			)
 		);
-		
 		$wp_customize->add_control( 
 			new Startkit_Repeater( $wp_customize, 
 				'testimonial_contents', 
@@ -156,17 +128,11 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 					) 
 				) 
 			);
-	
-	
-	
 }
-
 add_action( 'customize_register', 'startkit_testimonial_setting' );
 ?>
-
- <?php
+<?php
 // Customizer tabs
-
 function startkit_testimonial_customize_register( $wp_customize ) {
 	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
 
@@ -187,7 +153,6 @@ function startkit_testimonial_customize_register( $wp_customize ) {
 							'icon' => 'cogs',
 							'controls' => array(
 								'hide_show_testimonial',
-								
 							),
 						),
 						'first' => array(
@@ -196,9 +161,6 @@ function startkit_testimonial_customize_register( $wp_customize ) {
 							'controls' => array(
 								'testimonial_title',
 								'testimonial_description',
-								
-								
-								
 							),
 						),
 						'second' => array(
@@ -206,12 +168,8 @@ function startkit_testimonial_customize_register( $wp_customize ) {
 							'icon' => 'info',
 							'controls' => array(
 								'testimonial_contents',
-					
 							),
-						),
-						
-						
-						
+						),	
 						
 					),
 				)
@@ -231,25 +189,20 @@ function startkit_home_testimonial_section_partials( $wp_customize ){
 		'selector'            => '#testimonial .section-header h2',
 		'settings'            => 'testimonial_title',
 		'render_callback'  => 'home_section_testimonial_title_render_callback',
-	
 	) );
 	// description
 	$wp_customize->selective_refresh->add_partial( 'testimonial_description', array(
 		'selector'            => '#testimonial .section-header p',
 		'settings'            => 'testimonial_description',
 		'render_callback'  => 'home_section_testimonial_desc_render_callback',
-	
 	) );
 	// contents
 	$wp_customize->selective_refresh->add_partial( 'testimonial_contents', array(
 		'selector'            => '#testimonial .tst_contents',
 		'settings'            => 'testimonial_contents',
 		'render_callback'  => 'home_section_testimonial_contents_render_callback',
-	
 	) );
-	
 	}
-
 add_action( 'customize_register', 'startkit_home_testimonial_section_partials' );
 
 // title
@@ -264,6 +217,4 @@ function home_section_testimonial_desc_render_callback() {
 function home_section_testimonial_contents_render_callback() {
 	return get_theme_mod( 'testimonial_contents' );
 }
-
-
 ?>

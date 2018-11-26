@@ -18,8 +18,10 @@ The Clever Fox plugin features include:
 
 - Premade Section with Dummy Data
 - One Click Data Installation
-- 3+ predefined content sections
+- 4 predefined content sections
 - Live content editing 
+- Font Typography
+- Custom Theme Color
 - and many other features
 
 == License ==
@@ -29,6 +31,9 @@ Clever Fox WordPress plugin is licensed under the GPL3 (https://www.gnu.org/lice
 
 
 == Changelog ==
+= 1.0.2 =
+* Code Beautify
+
 = 1.0.1 =
 * Initial Released
 

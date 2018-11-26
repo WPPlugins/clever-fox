@@ -1,23 +1,9 @@
 <?php 
-
 function startkit_info_setting( $wp_customize ) {
-
 $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' : 'refresh';
 	/*=========================================
 	Slider Section Panel
 	=========================================*/
-	if ( class_exists( 'startkit_Hiding_Section' ) ) {
-		$wp_customize->add_section(
-			new startkit_Hiding_Section(
-				$wp_customize, 'info_setting', array(
-					'title'          => esc_html__( 'Info Section', 'startkit' ),
-					'panel'          => 'startkit_frontpage_sections',
-					'priority'       => apply_filters( 'startkit_section_priority', 10, 'startkit_info' ),
-					'hiding_control' => 'startkit_pricing_hide',
-				)
-			)
-		);
-	} else {
 		$wp_customize->add_section(
 			'info_setting', array(
 				'title' => esc_html__( 'Info Section', 'startkit' ),
@@ -25,11 +11,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 				'priority' => apply_filters( 'startkit_section_priority', 10, 'startkit_info' ),
 			)
 		);
-	}
-	
-
-	
-	// info Hide/ Show Setting // 
+		// info Hide/ Show Setting // 
 	$wp_customize->add_setting( 
 		'hide_show_info' , 
 			array(
@@ -50,8 +32,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	/*=========================================
 	Info contents Section first
 	=========================================*/
-
-	
 	// info icon //
 	$wp_customize->add_setting(
     	'info_icons',
@@ -61,7 +41,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			//'transport'         => $selective_refresh,
 		)
 	);
-	
 	$wp_customize->add_control( 
 		'info_icons',
 		array(
@@ -72,7 +51,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'description'    => __('', 'startkit' ),
 		)  
 	);
-	
 	// info title //
 	$wp_customize->add_setting(
     	'info_title',
@@ -82,7 +60,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'transport'         => $selective_refresh,
 		)
 	);
-	
 	$wp_customize->add_control( 
 		'info_title',
 		array(
@@ -93,7 +70,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'description'    => __('', 'startkit' ),
 		)  
 	);
-	
 	// info Description //
 	$wp_customize->add_setting(
     	'info_description',
@@ -103,24 +79,19 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'transport'         => $selective_refresh,
 		)
 	);
-	
 	$wp_customize->add_control( 
 		'info_description',
 		array(
 		    'label'   => __('Description','startkit'),
 		    'section' => 'info_setting',
 			'settings'=> 'info_description',
-			'type' => 'text',
+			'type' => 'textarea',
 			'description'    => __('', 'startkit' ),
 		)  
 	);
-	
-	
 	/*=========================================
 	Info contents Section second
 	=========================================*/
-
-	
 	// info icon //
 	$wp_customize->add_setting(
     	'info_icons2',
@@ -179,13 +150,10 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 		    'label'   => __('Description','startkit'),
 		    'section' => 'info_setting',
 			'settings'=> 'info_description2',
-			'type' => 'text',
+			'type' => 'textarea',
 			'description'    => __('', 'startkit' ),
 		)  
 	);
-	
-	
-	
 	/*=========================================
 	Info contents Section third
 	=========================================*/
@@ -199,7 +167,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			//'transport'         => $selective_refresh,
 		)
 	);
-	
 	$wp_customize->add_control( 
 		'info_icons3',
 		array(
@@ -220,7 +187,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'transport'         => $selective_refresh,
 		)
 	);
-	
 	$wp_customize->add_control( 
 		'info_title3',
 		array(
@@ -241,27 +207,21 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'transport'         => $selective_refresh,
 		)
 	);
-	
 	$wp_customize->add_control( 
 		'info_description3',
 		array(
 		    'label'   => __('Description','startkit'),
 		    'section' => 'info_setting',
 			'settings'=> 'info_description3',
-			'type' => 'text',
+			'type' => 'textarea',
 			'description'    => __('', 'startkit' ),
 		)  
 	);
-	
-	
-}
+	}
 add_action( 'customize_register', 'startkit_info_setting' );
 ?>
-
-
 <?php
 // Customizer tabs
-
 function startkit_info_customize_register( $wp_customize ) {
 	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
 
@@ -320,15 +280,10 @@ function startkit_info_customize_register( $wp_customize ) {
 }
 
 add_action( 'customize_register', 'startkit_info_customize_register' );
-
-
-
 /**
  * Add selective refresh for Front page section section controls.
  */
 function startkit_home_info_section_partials( $wp_customize ){
-
-	
 	//info  section first
 	$wp_customize->selective_refresh->add_partial( 'info_title', array(
 		'selector'            => '#features-list .first h4',
@@ -397,12 +352,11 @@ function startkit_home_info_section_partials( $wp_customize ){
 		'selector'            => '#features-list .third .icon',
 		'settings'            => 'info_icons3',
 		'render_callback'  => 'info_third_icon_render_callback',
-	
 	) );
 	
 	$wp_customize->selective_refresh->add_partial( 'info_description3', array(
 		'selector'            => '#features-list .third p',
-		'settings'            => 'info_description',
+		'settings'            => 'info_description3',
 		'render_callback'  => 'info_third_description_render_callback',
 	
 	) );
@@ -413,9 +367,7 @@ function startkit_home_info_section_partials( $wp_customize ){
 		'render_callback'  => 'info_third_label_render_callback',
 	
 	) );
-	
 }
-
 add_action( 'customize_register', 'startkit_home_info_section_partials' );
 // info first
 function info_section_title_render_callback() {
@@ -463,5 +415,4 @@ function info_third_description_render_callback() {
 function info_third_label_render_callback() {
 	return get_theme_mod( 'info_btn_lbl3' );	
 }
-
 ?>

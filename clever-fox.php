@@ -3,7 +3,7 @@
 Plugin Name: Clever Fox
 Plugin URI:
 Description: The Clever Fox plugin adds sections functionality to the Startkit theme and Others Nayra's Themes. This plugin for only startkit themes. Clever Fox is a plugin build to enhance the functionality of WordPress Theme made by Nayra Themes.
-Version: 1.0.1
+Version: 1.0.2
 Author: nayrathemes
 Author URI: https://nayrathemes.com
 Text Domain: clever-fox
@@ -13,20 +13,20 @@ define( 'CLEVERFOX_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
 function cleverfox_activate() {
 	$theme = wp_get_theme(); // gets the current theme
-			require_once('inc/startkit/features/header-section.php');
-			require_once('inc/startkit/features/slider-section.php');
-			require_once('inc/startkit/features/info-section.php');
-			require_once('inc/startkit/features/service-section.php');
-			require_once('inc/startkit/features/testimonial-section.php');
-			require_once('inc/startkit/features/footer-section.php');
-			require_once('inc/startkit/sections/section-slider.php');
-			require_once('inc/startkit/sections/section-flash.php');
-			require_once('inc/startkit/sections/section-service.php');
-			require_once('inc/startkit/sections/section-testimonial.php');
-			require_once('inc/startkit/typography_style.php');
-			require_once('inc/startkit/features/section-typography.php');
-			require_once('inc/startkit/features/section-style-configurator.php');
-			require_once('inc/startkit/own-theme.php');
+			 require_once('inc/startkit/features/section-header.php');
+			 require_once('inc/startkit/features/section-slider.php');
+			 require_once('inc/startkit/features/section-info.php');
+			 require_once('inc/startkit/features/section-service.php');
+			 require_once('inc/startkit/features/section-testimonial.php');
+			 require_once('inc/startkit/features/section-footer.php');
+			 require_once('inc/startkit/sections/section-slider.php');
+			 require_once('inc/startkit/sections/section-flash.php');
+			 require_once('inc/startkit/sections/section-service.php');
+			 require_once('inc/startkit/sections/section-testimonial.php');
+			 require_once('inc/startkit/typography_style.php');
+			 require_once('inc/startkit/features/section-typography.php');
+			 require_once('inc/startkit/features/section-style-configurator.php');
+			 require_once('inc/startkit/own-theme.php');
 }
 add_action( 'init', 'cleverfox_activate' );
 

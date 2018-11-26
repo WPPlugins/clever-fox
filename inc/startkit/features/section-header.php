@@ -177,11 +177,10 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			array(
 			'default' => '1',
 			'capability' => 'edit_theme_options',
-			'transport'         => $selective_refresh,
 		) 
 	);
 	
-	$wp_customize->add_control( new Customizer_Toggle_Control( $wp_customize,  
+	$wp_customize->add_control( new Customizer_Toggle_Control( $wp_customize, 
 	'hide_show_contact_infot', 
 		array(
 			'label'	      => esc_html__( 'Hide / Show Section', 'startkit' ),
@@ -198,7 +197,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	        'default'			=> __('fa fa-envelope-o','startkit'),
 			'sanitize_callback' => 'startkit_sanitize_text',
 			'capability' => 'edit_theme_options',
-			'transport'         => $selective_refresh,
 		)
 	);	
 
@@ -243,7 +241,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	        'default'			=> __('fa fa-phone','startkit'),
 			'sanitize_callback' => 'startkit_sanitize_text',
 			'capability' => 'edit_theme_options',
-			'transport'         => $selective_refresh,
 		)
 	);	
 
@@ -302,7 +299,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			array(
 			'default' => '1',
 			'capability' => 'edit_theme_options',
-			
 		) 
 	);
 	
@@ -323,7 +319,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	        'default'			=> __('icofont icofont-search','startkit'),
 			'sanitize_callback' => 'startkit_sanitize_text',
 			'capability' => 'edit_theme_options',
-			//'transport'         => $selective_refresh,
 		)
 	);	
 
@@ -702,13 +697,7 @@ add_action( 'customize_register', 'startkit_booknow_customize_register' );
 
 // header selective refresh
 function startkit_home_header_section_partials( $wp_customize ){
-	// email hide/show
-	$wp_customize->selective_refresh->add_partial( 'hide_show_contact_infot', array(
-		//'selector'            => '#header-top .header-social',
-		'settings'            => 'hide_show_contact_infot',
-		'render_callback'  => 'header_section_cont_hide_render_callback',
-	
-	) );
+
 	
 	// social icons
 	$wp_customize->selective_refresh->add_partial( 'social_icons', array(
@@ -734,12 +723,30 @@ function startkit_home_header_section_partials( $wp_customize ){
 	
 	) );
 	
+	// email text
+		
+	$wp_customize->selective_refresh->add_partial( 'header_email', array(
+		'selector'            => '#header-top .email ',
+		'settings'            => 'header_email',
+		'render_callback'  => 'header_section_header_email_render_callback',
+	
+	) );
+	
 	// header_phone_icon
 		
 	$wp_customize->selective_refresh->add_partial( 'header_phone_icon', array(
 		'selector'            => '#header-top .phone i',
 		'settings'            => 'header_phone_icon',
 		'render_callback'  => 'header_section_phone_render_callback',
+	
+	) );
+	
+	// header_phone_number
+		
+	$wp_customize->selective_refresh->add_partial( 'header_phone_number', array(
+		'selector'            => '#header-top .phone ',
+		'settings'            => 'header_phone_number',
+		'render_callback'  => 'header_section_header_phone_number_render_callback',
 	
 	) );
 	// header_search_icon
@@ -772,9 +779,6 @@ function startkit_home_header_section_partials( $wp_customize ){
 add_action( 'customize_register', 'startkit_home_header_section_partials' );
 
 // social icons
-function header_section_cont_hide_render_callback() {
-	return get_theme_mod( 'hide_show_contact_infot' );
-}
 function header_section_social_render_callback() {
 	return get_theme_mod( 'social_icons' );
 }
@@ -786,11 +790,19 @@ function header_section_add_icon_render_callback() {
 function header_section_email_render_callback() {
 	return get_theme_mod( 'header_email_icon' );
 }
+
+// header_email
+function header_section_header_email_render_callback() {
+	return get_theme_mod( 'header_email' );
+}
 // phone 
 function header_section_phone_render_callback() {
 	return get_theme_mod( 'header_phone_icon' );
 }
-
+// header_phone_number 
+function header_section_header_phone_number_render_callback() {
+	return get_theme_mod( 'header_phone_number' );
+}
 // search 
 function header_section_search_render_callback() {
 	return get_theme_mod( 'header_search' );
