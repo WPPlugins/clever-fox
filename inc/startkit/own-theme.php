@@ -3,8 +3,8 @@ function startkit_own_theme_colors() {
 	$theme_color_enable= get_theme_mod('theme_color_enable','off');
 	if( $theme_color_enable == 'on' ):
 	
-		$primary_color = get_theme_mod('primary_color','#e84c3d');
-		$secondary_color = get_theme_mod('secondary_color','#1c314c');
+		$primary_color = get_theme_mod('primary_color','#f24259');
+		$secondary_color = get_theme_mod('secondary_color','#233049');
 	?>
 <style type="text/css">
 /*=========================================
@@ -12,7 +12,7 @@ function startkit_own_theme_colors() {
 =========================================*/
 
 .preloader {
-    background: #f24259;
+    background: <?php echo $primary_color; ?>;
 }
 
 /* 00. Theme Reset Css */
@@ -351,7 +351,15 @@ a.view-details:hover {
 .single-blog-area ul.share-icon li a:hover {
     color: <?php echo $primary_color; ?>;
 }
-
+em, cite, q {
+    color: <?php echo $primary_color; ?>;
+}
+a {
+    color: <?php echo $primary_color; ?>;
+}
+input[type="text"], input[type="email"], input[type="url"], input[type="password"], input[type="search"], input[type="number"], input[type="tel"], input[type="range"], input[type="date"], input[type="month"], input[type="week"], input[type="time"], input[type="datetime"], input[type="datetime-local"], input[type="color"] {
+    border: 1px solid <?php echo $primary_color; ?>;
+}
 /*------------------------
     Contact US
 -------------------------*/
@@ -428,8 +436,44 @@ ul.widget-social li a:hover {
 ul.tags li a:hover {    
     background: <?php echo $primary_color; ?>;
 }
-
-
+table th {
+    background: <?php echo $primary_color; ?>;
+}
+blockquote {
+    border-left: 5px solid <?php echo $primary_color; ?>!important;
+}
+button, input[type="button"], input[type="reset"], input[type="submit"] {
+    background: <?php echo $primary_color; ?>!important;
+}
+.sidebar .widget table tbody a {
+    color: <?php echo $primary_color; ?>;
+    border-color: <?php echo $primary_color; ?>;
+}
+.widget_tag_cloud a:hover {
+    background: <?php echo $primary_color; ?>!important;
+}
+.footer-sidebar .widget table tbody a { 
+	color: <?php echo $primary_color; ?>;
+    border-color: <?php echo $primary_color; ?>;
+}
+.widget_about a:hover {
+    color: <?php echo $primary_color; ?>;
+}
+textarea {
+	border: 1px solid <?php echo $primary_color; ?>;
+}
+input[type="text"], input[type="email"], input[type="url"], input[type="password"], input[type="search"], input[type="number"], input[type="tel"], input[type="range"], input[type="date"], input[type="month"], input[type="week"], input[type="time"], input[type="datetime"], input[type="datetime-local"], input[type="color"] {
+    border: 1px solid <?php echo $primary_color; ?>;
+}
+.blog-author-social a {
+    color: <?php echo $primary_color; ?>;
+}
+.paginations a:hover, .paginations a:focus, .paginations a.active, span.page-numbers.current {
+	background: <?php echo $primary_color; ?>;
+}
+a.page-numbers {
+    color: <?php echo $primary_color; ?>;
+}
 /*=========================================
     Secondary Color
 =========================================*/
@@ -625,6 +669,51 @@ ul.tags li a,
 .get-in-touch input::-webkit-input-placeholder,
 .get-in-touch textarea::-webkit-input-placeholder {
   color: <?php echo $secondary_color; ?>;    
+}
+button, input[type="button"]:hover, input[type="reset"]:hover, input[type="submit"]:hover {
+    background: <?php echo $secondary_color; ?>!important;
+}
+.sidebar .widget table caption { 
+    color: <?php echo $secondary_color; ?>; 
+}
+.sidebar .widget table td, .widget table th { 
+	color: <?php echo $secondary_color; ?>;
+}
+.sidebar .widget_archive ul li a {
+	color: <?php echo $secondary_color; ?>;
+}
+.sidebar .widget-title {
+	color: <?php echo $secondary_color; ?>;
+}
+.sidebar .widget_meta ul li a {
+	color: <?php echo $secondary_color; ?>;
+}
+.sidebar .widget_recent_entries ul li a {
+	color: <?php echo $secondary_color; ?>; 
+}
+.sidebar .widget_recent_comments ul li a {
+	color: <?php echo $secondary_color; ?>; 
+}
+.widget_categories ul li a {
+	color: <?php echo $secondary_color; ?>; 
+}
+.widget_tag_cloud a {
+    color: <?php echo $secondary_color; ?>;
+}
+.footer-sidebar .widget-title {
+	color: <?php echo $secondary_color; ?>; 
+}
+.footer-sidebar .widget table caption { 
+    color: <?php echo $secondary_color; ?>; 
+}
+.footer-sidebar .widget table th { 
+    color: <?php echo $secondary_color; ?>; 
+}
+.footer-sidebar .widget table td, .widget table th { 
+	color: <?php echo $secondary_color; ?>;
+} 
+.gallery-item .gallery-caption {
+    color: <?php echo $secondary_color; ?>;
 }
 </style>
 

@@ -1,4 +1,5 @@
 <?php
+if ( ! function_exists( 'startkit_testimonial_setting' ) ) :
 function startkit_testimonial_setting( $wp_customize ) {
 $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' : 'refresh';
 	/*=========================================
@@ -130,56 +131,9 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			);
 }
 add_action( 'customize_register', 'startkit_testimonial_setting' );
+endif;
 ?>
 <?php
-// Customizer tabs
-function startkit_testimonial_customize_register( $wp_customize ) {
-	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
-
-		// Pricing Tables Tabs
-		$wp_customize->add_setting(
-			'startkit_testimonial_tabs', array(
-				'sanitize_callback' => 'sanitize_text_field',
-			)
-		);
-
-		$wp_customize->add_control(
-			new startkit_Customize_Control_Tabs(
-				$wp_customize, 'startkit_testimonial_tabs', array(
-					'section' => 'testimonial_setting',
-					'tabs' => array(
-						'general' => array(
-							'nicename' => esc_html__( 'Setting', 'startkit' ),
-							'icon' => 'cogs',
-							'controls' => array(
-								'hide_show_testimonial',
-							),
-						),
-						'first' => array(
-							'nicename' => esc_html__( 'Header', 'startkit' ),
-							'icon' => 'header',
-							'controls' => array(
-								'testimonial_title',
-								'testimonial_description',
-							),
-						),
-						'second' => array(
-							'nicename' => esc_html__( 'Content', 'startkit' ),
-							'icon' => 'info',
-							'controls' => array(
-								'testimonial_contents',
-							),
-						),	
-						
-					),
-				)
-			)
-		);
-	}
-}
-
-add_action( 'customize_register', 'startkit_testimonial_customize_register' );
-
 // Testimonial selective refresh
 function startkit_home_testimonial_section_partials( $wp_customize ){
 
@@ -215,6 +169,7 @@ function home_section_testimonial_desc_render_callback() {
 }
 // contents
 function home_section_testimonial_contents_render_callback() {
-	return get_theme_mod( 'testimonial_contents' );
+	$testimonial_contents =  get_theme_mod( 'testimonial_contents' );
+	testimonial_contents( $testimonial_contents, true );
 }
 ?>

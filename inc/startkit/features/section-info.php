@@ -1,4 +1,5 @@
 <?php 
+if ( ! function_exists( 'startkit_info_setting' ) ) :
 function startkit_info_setting( $wp_customize ) {
 $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' : 'refresh';
 	/*=========================================
@@ -36,20 +37,20 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	$wp_customize->add_setting(
     	'info_icons',
     	array(
-	        'default'			=> __('icofont icofont-triangle','startkit'),
+	        'default'			=> __('fa-envelope','startkit'),
 			'capability'     	=> 'edit_theme_options',
 			//'transport'         => $selective_refresh,
 		)
 	);
-	$wp_customize->add_control( 
+	$wp_customize->add_control(new Startkit_Customizer_Icon_Picker_Control($wp_customize,   
 		'info_icons',
 		array(
 		    'label'   => __('Icon','startkit'),
 		    'section' => 'info_setting',
 			'settings'=> 'info_icons',
-			'type' => 'text',
+			'iconset' => 'fa',
 			'description'    => __('', 'startkit' ),
-		)  
+		))  
 	);
 	// info title //
 	$wp_customize->add_setting(
@@ -96,21 +97,21 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	$wp_customize->add_setting(
     	'info_icons2',
     	array(
-	        'default'			=> __('icofont icofont-brand-airtel','startkit'),
+	        'default'			=> __('fa-opera','startkit'),
 			'capability'     	=> 'edit_theme_options',
 			//'transport'         => $selective_refresh,
 		)
 	);
 	
-	$wp_customize->add_control( 
+	$wp_customize->add_control(new Startkit_Customizer_Icon_Picker_Control($wp_customize,   
 		'info_icons2',
 		array(
 		    'label'   => __('Icon','startkit'),
 		    'section' => 'info_setting',
 			'settings'=> 'info_icons2',
-			'type' => 'text',
+			'iconset' => 'fa',
 			'description'    => __('', 'startkit' ),
-		)  
+		))  
 	);
 	
 	// info title //
@@ -162,20 +163,20 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	$wp_customize->add_setting(
     	'info_icons3',
     	array(
-	        'default'			=> __('icofont icofont-brand-teliasonera','startkit'),
+	        'default'			=> __('fa-connectdevelop','startkit'),
 			'capability'     	=> 'edit_theme_options',
 			//'transport'         => $selective_refresh,
 		)
 	);
-	$wp_customize->add_control( 
+	$wp_customize->add_control(new Startkit_Customizer_Icon_Picker_Control($wp_customize, 
 		'info_icons3',
 		array(
 		    'label'   => __('Icon','startkit'),
 		    'section' => 'info_setting',
 			'settings'=> 'info_icons3',
-			'type' => 'text',
+			'iconset' => 'fa',
 			'description'    => __('', 'startkit' ),
-		)  
+		))  
 	);
 	
 	// info title //
@@ -219,67 +220,9 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	);
 	}
 add_action( 'customize_register', 'startkit_info_setting' );
+endif;
 ?>
 <?php
-// Customizer tabs
-function startkit_info_customize_register( $wp_customize ) {
-	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
-
-		// Pricing Tables Tabs
-		$wp_customize->add_setting(
-			'startkit_info_tabs', array(
-				'sanitize_callback' => 'sanitize_text_field',
-			)
-		);
-
-		$wp_customize->add_control(
-			new startkit_Customize_Control_Tabs(
-				$wp_customize, 'startkit_info_tabs', array(
-					'section' => 'info_setting',
-					'tabs' => array(
-						'general' => array(
-							'nicename' => esc_html__( 'Setting', 'startkit' ),
-							'icon' => 'cogs',
-							'controls' => array(
-								'hide_show_info',
-								
-							),
-						),
-						'first' => array(
-							'nicename' => esc_html__( 'First', 'startkit' ),
-							'icon' => 'info',
-							'controls' => array(
-								'info_icons',
-								'info_title',
-								'info_description',
-							),
-						),
-						'second' => array(
-							'nicename' => esc_html__( 'Second', 'startkit' ),
-							'icon' => 'info',
-							'controls' => array(
-								'info_icons2',
-								'info_title2',
-								'info_description2',
-							),
-						),
-						'third' => array(
-							'nicename' => esc_html__( 'Third', 'startkit' ),
-							'icon' => 'info',
-							'controls' => array(
-								'info_icons3',
-								'info_title3',
-								'info_description3',	
-							),
-						),
-					),
-				)
-			)
-		);
-	}
-}
-
-add_action( 'customize_register', 'startkit_info_customize_register' );
 /**
  * Add selective refresh for Front page section section controls.
  */
@@ -305,13 +248,6 @@ function startkit_home_info_section_partials( $wp_customize ){
 		'render_callback'  => 'home_service_section_description_render_callback',
 	
 	) );
-	
-	$wp_customize->selective_refresh->add_partial( 'info_btn_lbl', array(
-		'selector'            => '#features-list .first a',
-		'settings'            => 'info_btn_lbl',
-		'render_callback'  => 'home_service_section_label_render_callback',
-	
-	) );
 // info second	
 	$wp_customize->selective_refresh->add_partial( 'info_title2', array(
 		'selector'            => '#features-list .second h4',
@@ -334,12 +270,6 @@ function startkit_home_info_section_partials( $wp_customize ){
 	
 	) );
 	
-	$wp_customize->selective_refresh->add_partial( 'info_btn_lbl2', array(
-		'selector'            => '#features-list .second a',
-		'settings'            => 'info_btn_lbl2',
-		'render_callback'  => 'info_second_label_render_callback',
-	
-	) );
 	// info third	
 	$wp_customize->selective_refresh->add_partial( 'info_title3', array(
 		'selector'            => '#features-list .third h4',
@@ -361,12 +291,6 @@ function startkit_home_info_section_partials( $wp_customize ){
 	
 	) );
 	
-	$wp_customize->selective_refresh->add_partial( 'info_btn_lbl3', array(
-		'selector'            => '#features-list .third a',
-		'settings'            => 'info_btn_lbl3',
-		'render_callback'  => 'info_third_label_render_callback',
-	
-	) );
 }
 add_action( 'customize_register', 'startkit_home_info_section_partials' );
 // info first
@@ -381,9 +305,6 @@ function home_service_section_description_render_callback() {
 	return get_theme_mod( 'info_description' );
 }
 
-function home_service_section_label_render_callback() {
-	return get_theme_mod( 'info_btn_lbl' );
-}
 
 // info second
 function info_second_title_render_callback() {
@@ -396,10 +317,7 @@ function info_second_icon_render_callback() {
 function info_second_description_render_callback() {
 	return get_theme_mod( 'info_description2' );
 }
-
-function info_second_label_render_callback() {
-	return get_theme_mod( 'info_btn_lbl2' );
-}	
+	
 // info third
 function info_third_title_render_callback() {
 	return get_theme_mod( 'info_title3' );
@@ -412,7 +330,4 @@ function info_third_description_render_callback() {
 	return get_theme_mod( 'info_description3' );
 }
 
-function info_third_label_render_callback() {
-	return get_theme_mod( 'info_btn_lbl3' );	
-}
 ?>

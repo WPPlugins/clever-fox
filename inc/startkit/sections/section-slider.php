@@ -17,7 +17,7 @@ if ( ! function_exists( 'start_startkit_slider' ) ) :
 		
 		if($hide_show_slider == '1') {
 		?>
-	  <div class="row">
+	  <div class="row" id="lite-slite">
             <div class="col-md-12">
                 <div class="header-slider">
                     <div class="header-single-slider">

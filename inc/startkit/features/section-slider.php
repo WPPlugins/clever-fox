@@ -1,4 +1,5 @@
-<?php
+<?php 
+if ( ! function_exists( 'startkit_slider_setting' ) ) :
 function startkit_slider_setting( $wp_customize ) {
 $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' : 'refresh';
 	/*=========================================
@@ -36,7 +37,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'default' 			=>  CLEVERFOX_PLUGIN_URL .'inc/startkit/images/slider/slider.jpg',
 			'capability'     	=> 'edit_theme_options',
 			'sanitize_callback' => 'startkit_sanitize_url',
-			'transport'         => $selective_refresh,
 			
 		) 
 	);
@@ -141,9 +141,8 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 		) 
 	);
 	$wp_customize->add_control( 
-	new Customizer_Range_Value_Control( $wp_customize, 'slider_opacity', 
+	new startkit_Customizer_Range_Control( $wp_customize, 'slider_opacity', 
 		array(
-			'type'     => 'range-value',
 			'section'  => 'slider_setting',
 			'settings' => 'slider_opacity',
 			'label'    => __( 'Background Opacity','startkit' ),
@@ -157,57 +156,14 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	);	
 }
 add_action( 'customize_register', 'startkit_slider_setting' );	
-// Customizer tabs
-function slider_manager_customize_register( $wp_customize ) {
-	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
-
-		// Pricing Tables Tabs
-		$wp_customize->add_setting(
-			'startkit_slider_tabs', array(
-				'sanitize_callback' => 'sanitize_text_field',
-			)
-		);
-
-		$wp_customize->add_control(
-			new startkit_Customize_Control_Tabs(
-				$wp_customize, 'startkit_slider_tabs', array(
-					'section' => 'slider_setting',
-					'tabs' => array(
-						'general' => array(
-							'nicename' => esc_html__( 'setting', 'startkit' ),
-							'icon' => 'cogs',
-							'controls' => array(
-								'hide_show_slider',
-								
-							),
-						),
-						'Content' => array(
-							'nicename' => esc_html__( 'Default', 'startkit' ),
-							'icon' => 'table',
-							'controls' => array(
-								'slide_image',
-								'slide_title',
-								'slide_description',
-								'slide_btn_text',
-								'slide_btn_link',
-								'slider_opacity',
-							),
-						),
-					),
-					
-				)
-			)
-		);
-	}
-}
-add_action( 'customize_register', 'slider_manager_customize_register' );
+endif;
 // slider selective refresh
 function startkit_home_slider_section_partials( $wp_customize ){
 
 	
 	// slider title
 	$wp_customize->selective_refresh->add_partial( 'slide_title', array(
-		'selector'            => '#header .header-slider h1 ',
+		'selector'            => '#lite-slite .header-slider h1 ',
 		'settings'            => 'slide_title',
 		'render_callback'  => 'home_section_slider_tit_render_callback',
 	
@@ -215,14 +171,14 @@ function startkit_home_slider_section_partials( $wp_customize ){
 	
 	// slider title
 	$wp_customize->selective_refresh->add_partial( 'slide_description', array(
-		'selector'            => '#header .header-slider p',
+		'selector'            => '#lite-slite .header-slider p',
 		'settings'            => 'slide_description',
 		'render_callback'  => 'home_section_slider_desc_render_callback',
 	
 	) );
 	// slider button
 	$wp_customize->selective_refresh->add_partial( 'slide_btn_text', array(
-		'selector'            => '#header .header-slider a',
+		'selector'            => '#lite-slite .header-slider a',
 		'settings'            => 'slide_btn_text',
 		'render_callback'  => 'home_section_slider_button_render_callback',
 	

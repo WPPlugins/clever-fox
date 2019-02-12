@@ -1,10 +1,10 @@
 <?php
 $activate = array(
-        'sidebar-primary' => array(
-            'search-1',
-            'recent-posts-1',
-            'archives-1',
-        ),
+        // 'sidebar-primary' => array(
+            // 'search-1',
+            // 'recent-posts-1',
+            // 'archives-1',
+        // ),
 		'footer-widget-area' => array(
             'footer-widget-area',
             'recent-posts-1',

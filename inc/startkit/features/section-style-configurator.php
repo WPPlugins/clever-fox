@@ -1,4 +1,5 @@
 <?php
+if ( ! function_exists( 'starkit_style_configurator' ) ) :
 function starkit_style_configurator( $wp_customize ) {
 
 	/*=========================================
@@ -61,7 +62,7 @@ function starkit_style_configurator( $wp_customize ) {
 	'primary_color', 
 	array(
 		'capability' => 'edit_theme_options',
-		'default' => '#e84c3d'
+		'default' => '#f24259'
     ));
 	
 	$wp_customize->add_control( 
@@ -81,7 +82,7 @@ function starkit_style_configurator( $wp_customize ) {
 	'secondary_color', 
 	array(
 		'capability'     => 'edit_theme_options',
-		'default' => '#1c314c'
+		'default' => '#233049'
     ));
 	
 	$wp_customize->add_control( 
@@ -99,4 +100,5 @@ function starkit_style_configurator( $wp_customize ) {
 }
 
 add_action( 'customize_register', 'starkit_style_configurator' );
+endif;
 ?>

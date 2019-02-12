@@ -1,15 +1,13 @@
 <?php
 function startkit_own_theme_typography() {
-	$hide_show_typography= get_theme_mod('hide_show_typography','0');
+	$hide_show_typography= get_theme_mod('hide_show_typography','off');
 	if( $hide_show_typography == '1' ):
 	
-		$base_font_family = get_theme_mod('base_font_family','Dosis');
-		$secondary_typography_fontfamily = get_theme_mod('secondary_typography_fontfamily','Dosis');
 		$body_typography_font_weight = get_theme_mod('body_typography_font_weight','Bold');
-		$body_font_size = get_theme_mod('body_font_size','15');
+		$body_font_size = get_theme_mod('body_font_size','16');
 		
 		$para_font_weight = get_theme_mod('para_font_weight','normal');
-		$paragraph_font_size = get_theme_mod('paragraph_font_size','15');
+		$paragraph_font_size = get_theme_mod('paragraph_font_size','16');
 		$paragraph_line_height = get_theme_mod('paragraph_line_height','26');
 		
 		$h1_font_weight = get_theme_mod('h1_font_weight','normal');
@@ -42,24 +40,15 @@ function startkit_own_theme_typography() {
 		$h6_line_height = get_theme_mod('h6_line_height','26');
 		$h6_text_transform = get_theme_mod('h6_text_transform','lowercase');
 		
-		$menu_font_family = get_theme_mod('menu_font_family','Roboto');
 		$menu_font_weight = get_theme_mod('menu_font_weight','normal');
 		$menu_font_size = get_theme_mod('menu_font_size','15');
+		$menu_text_transform = get_theme_mod('menu_text_transform','normal');
 		
-		$section_tit_font_family = get_theme_mod('section_tit_font_family','Dosis');
 		$section_tit_font_weight = get_theme_mod('section_tit_font_weight','normal');
-		$section_tit_font_size = get_theme_mod('section_tit_font_size','15');
+		$section_tit_font_size = get_theme_mod('section_tit_font_size','36');
 		
-		$section_des_font_family = get_theme_mod('section_des_font_family','Roboto');
 		$section_des_font_weight = get_theme_mod('section_des_font_weight','normal');
-		$section_desc_font_size = get_theme_mod('section_desc_font_size','15');
-		
-		$widget_font_family = get_theme_mod('widget_font_family','Dosis');
-		$widget_font_weight = get_theme_mod('widget_font_weight','normal');
-		$widget_font_size = get_theme_mod('widget_font_size','16');
-		// echo $body_font_size;
-		// echo $base_font_family;
-		// die;
+		$section_desc_font_size = get_theme_mod('section_desc_font_size','16');
 	?>
 <style type="text/css">
 /*=========================================
@@ -67,10 +56,10 @@ function startkit_own_theme_typography() {
 =========================================*/
 
 body {
-    font-family:  <?php echo $base_font_family; ?>;
+    font-style:  <?php echo $body_typography_font_weight; ?>!important;
     font-weight: 400;
 	line-height: 46px;
-    font-size: <?php echo $body_font_size; ?>px;
+    font-size: <?php echo $body_font_size; ?>px!important;
 }
 
 .main-menu ul li a {
@@ -79,14 +68,15 @@ body {
     -webkit-transition: .3s;
     transition: .3s;
     display: block;
-    font-size: <?php echo $menu_font_size; ?>px;
+    font-size: <?php echo $menu_font_size; ?>px!important;
     font-weight: 500;
-    font-family: <?php echo $menu_font_family; ?>;
-	font-style: <?php echo $menu_font_weight; ?>;
+    font-family: 'Roboto', sans-serif;
+	font-style: <?php echo $menu_font_weight; ?>!important;
+	text-transform: <?php echo $menu_text_transform; ?>!important;
 }
 
 h1 {
-    font-family: <?php echo $base_font_family; ?>;
+    font-family: 'Roboto', sans-serif;
     font-weight: 600;
 	line-height: <?php echo $h1_line_height; ?>px;
 	font-size: <?php echo $h1_font_size; ?>px;
@@ -104,7 +94,7 @@ p {
     margin: 0;
 }
 
-h2 {
+.footer-sidebar .widget-title, h2 {
     font-family: 'Poppins', sans-serif;
     font-size: <?php echo $h2_font_size; ?>px;
     line-height: <?php echo $h2_line_height; ?>px;
@@ -150,17 +140,18 @@ h6 {
 }
 p {
     font-family: 'Roboto', sans-serif;
-    font-size: <?php echo $paragraph_font_size; ?>px;
-    line-height: <?php echo $paragraph_line_height; ?>px;
-	font-style: <?php echo $para_font_weight; ?>;
+     font-size: <?php echo $paragraph_font_size; ?>px!important;
+    line-height: <?php echo $paragraph_line_height; ?>px!important;
+	font-style: <?php echo $para_font_weight; ?>!important;
     font-weight: 400;
 }
 
 p.small,
-a {
+{
     font-family: 'Roboto', sans-serif;
-    font-size: 14px;
-    line-height: 24px;
+   font-size: <?php echo $paragraph_font_size; ?>px!important;
+    line-height: <?php echo $paragraph_line_height; ?>px!important;
+	font-style: <?php echo $para_font_weight; ?>!important;
     font-weight: 400;
 }
 
@@ -171,23 +162,23 @@ a {
     color: #ffffff;
 }
 .section-header h2 {
-    font-family: <?php echo $section_tit_font_family; ?>;
-	font-style: <?php echo $section_tit_font_weight; ?>;
-	font-size:<?php echo $section_tit_font_size; ?>px;
+    font-family: 'Roboto', sans-serif;
+	font-style: <?php echo $section_tit_font_weight; ?>!important;
+	font-size:<?php echo $section_tit_font_size; ?>px!important;
 }
 .section-header p {
-    font-family: <?php echo $section_des_font_family; ?>;
-	font-style: <?php echo $section_des_font_weight; ?>;
-	font-size:<?php echo $section_desc_font_size; ?>px;
+    font-family: 'Roboto', sans-serif;
+	font-style: <?php echo $section_des_font_weight; ?>!important;
+	font-size:<?php echo $section_desc_font_size; ?>px!important;
 }
-.footer-sidebar .widget-title {
-    font-size: <?php echo $widget_font_size; ?>px;
-	font-family: <?php echo $widget_font_family; ?>;
-	font-style: <?php echo $widget_font_weight; ?>;
+.footer-sidebar .widget-title,.sidebar .widget-title  {
+   font-size: <?php echo $h2_font_size; ?>px;
+   line-height: <?php echo $h3_line_height; ?>px;
+   text-transform: <?php echo $h3_text_transform; ?>;
+   font-style: <?php echo $h3_font_weight; ?>;
     font-weight: 500;
-    padding: 30px 16px 10px;
-    color: #ffffff;
 }
+
 </style>
 
 <?php endif;

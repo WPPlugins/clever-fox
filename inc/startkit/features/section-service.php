@@ -1,4 +1,5 @@
 <?php
+if ( ! function_exists( 'startkit_service_setting' ) ) :
 function startkit_service_setting( $wp_customize ) {
 $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' : 'refresh';
 	/*=========================================
@@ -134,60 +135,9 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 }
 
 add_action( 'customize_register', 'startkit_service_setting' );
+endif;
 ?>
 <?php
-// Customizer tabs
-
-function startkit_servicess_customize_register( $wp_customize ) {
-	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
-
-		// Pricing Tables Tabs
-		$wp_customize->add_setting(
-			'startkit_servicess_tabs', array(
-				'sanitize_callback' => 'sanitize_text_field',
-			)
-		);
-
-		$wp_customize->add_control(
-			new startkit_Customize_Control_Tabs(
-				$wp_customize, 'startkit_servicess_tabs', array(
-					'section' => 'service_setting',
-					'tabs' => array(
-						'general' => array(
-							'nicename' => esc_html__( 'Setting', 'startkit' ),
-							'icon' => 'cogs',
-							'controls' => array(
-								'hide_show_service',
-								
-							),
-						),
-						'first' => array(
-							'nicename' => esc_html__( 'Header', 'startkit' ),
-							'icon' => 'header',
-							'controls' => array(
-								'service_title',
-								'service_description',
-								
-								
-							),
-						),
-						'second' => array(
-							'nicename' => esc_html__( 'Content', 'startkit' ),
-							'icon' => 'info',
-							'controls' => array(
-								'service_contents',	
-							),
-						),
-						
-					),
-				)
-			)
-		);
-	}
-}
-
-add_action( 'customize_register', 'startkit_servicess_customize_register' );
-
 // service selective refresh
 function startkit_home_service_section_partials( $wp_customize ){	
 	// service title
