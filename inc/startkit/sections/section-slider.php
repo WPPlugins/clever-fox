@@ -28,7 +28,7 @@ if ( ! function_exists( 'start_startkit_slider' ) ) :
                                     <div class="container inner-content text-left">
                                         <h1><?php echo esc_attr( $slide_title ); ?></h1>
                                         <p><?php echo esc_attr( $slide_description ); ?></p>
-                                        <a href="<?php echo esc_attr( $slide_btn_link ); ?>" class="boxed-btn"><?php echo esc_attr( $slide_btn_text ); ?><i class="icofont icofont-long-arrow-right"></i></a>
+                                        <a href="<?php echo esc_attr( $slide_btn_link ); ?>" class="boxed-btn"><?php echo esc_attr( $slide_btn_text ); ?><i class="fa fa-long-arrow-right"></i></a>
                                     </div>
                                 </div>
                             </figcaption>

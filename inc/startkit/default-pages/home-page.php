@@ -13,7 +13,7 @@
 	//insert page and save the id
 	$newvalue = wp_insert_post( $post, false );
 	if ( $newvalue && ! is_wp_error( $newvalue ) ){
-		update_post_meta( $newvalue, '_wp_page_template', 'templates/template-homepage-one.php' );
+		update_post_meta( $newvalue, '_wp_page_template', 'templates/template-homepage.php' );
 		
 		// Use a static front page
 		$page = get_page_by_title('Home');
