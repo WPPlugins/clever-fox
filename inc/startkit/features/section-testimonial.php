@@ -15,6 +15,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 		/*=========================================
 	Testimonial Settings Section
 	=========================================*/
+	if ( class_exists( 'Customizer_Toggle_Control' ) ) {
 	$wp_customize->add_setting( 
 		'hide_show_testimonial' , 
 			array(
@@ -31,6 +32,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'type'        => 'ios', // light, ios, flat
 		) 
 	));
+	}
 	/*=========================================
 	Testimonial Header Section
 	=========================================*/
@@ -60,7 +62,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
     	array(
 	        'default'			=> __('Publishing packages and web page editors now use Lorem Ipsum as their default model text','startkit'),
 			'capability'     	=> 'edit_theme_options',
-			'sanitize_callback' => 'startkit_sanitize_text',
+			'sanitize_callback' => 'startkit_sanitize_html',
 			'transport'         => $selective_refresh,
 		)
 	);	
@@ -77,6 +79,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	/**
 	 * Customizer Repeater for add Testimonial
 	 */
+		if ( class_exists( 'Startkit_Repeater' ) ) {
 		$wp_customize->add_setting( 'testimonial_contents', 
 			array(
 			 'sanitize_callback' => 'startkit_repeater_sanitize',
@@ -129,6 +132,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 					) 
 				) 
 			);
+		}
 }
 add_action( 'customize_register', 'startkit_testimonial_setting' );
 endif;

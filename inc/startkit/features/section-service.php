@@ -13,6 +13,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			)
 		);
 		// service Hide/ Show Setting // 
+	if ( class_exists( 'Customizer_Toggle_Control' ) ) {		
 	$wp_customize->add_setting( 
 		'hide_show_service' , 
 			array(
@@ -30,7 +31,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'type'        => 'ios', // light, ios, flat
 		) 
 	));
-	
+	}
 	// Service Header Section // 
 	// Service Title // 
 	$wp_customize->add_setting(
@@ -58,7 +59,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
     	array(
 	        'default'			=> __('Publishing packages and web page editors now use Lorem Ipsum as their default model text','startkit'),
 			'capability'     	=> 'edit_theme_options',
-			'sanitize_callback' => 'startkit_sanitize_text',
+			'sanitize_callback' => 'startkit_sanitize_html',
 			'transport'         => $selective_refresh,
 		)
 	);	
@@ -76,6 +77,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	/**
 	 * Customizer Repeater for add service
 	 */
+		if ( class_exists( 'Startkit_Repeater' ) ) {	
 		$wp_customize->add_setting( 'service_contents', 
 			array(
 			 'sanitize_callback' => 'startkit_repeater_sanitize',
@@ -124,7 +126,6 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 						'add_field_label'                   => esc_html__( 'Add New Service', 'startkit' ),
 						'item_name'                         => esc_html__( 'Service', 'startkit' ),
 						'priority' => 1,
-						//'customizer_repeater_slide_format' => true,
 						'customizer_repeater_icon_control' => true,
 						'customizer_repeater_title_control' => true,
 						'customizer_repeater_text_control' => true,
@@ -132,6 +133,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 					) 
 				) 
 			);
+		}
 }
 
 add_action( 'customize_register', 'startkit_service_setting' );

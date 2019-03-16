@@ -59,10 +59,10 @@ function startkit_get_testimonial_default() {
 				<div class="col-md-6 offset-md-3 text-center">
 					<div class="section-header">
 						<?php if ( ! empty( $testimonial_title ) ) { ?>
-							<h2><?php echo esc_attr( $testimonial_title ); ?></h2>
+							<h2><?php echo esc_html( $testimonial_title ); ?></h2>
 						<?php } ?>
 						<?php if ( ! empty( $testimonial_description ) ) { ?>
-							<p class="wow fadeInUp" data-wow-delay="0.1s"><?php echo esc_attr( $testimonial_description ); ?></p>
+							<p class="wow fadeInUp" data-wow-delay="0.1s"><?php echo esc_html( $testimonial_description ); ?></p>
 						<?php } ?>
 					</div>
 				</div>
@@ -97,13 +97,13 @@ function startkit_get_testimonial_default() {
 							<div class="img-rounded"><img src="<?php echo esc_url( $image ); ?>" <?php if ( ! empty( $title ) ) : ?> alt="<?php echo esc_attr( $title ); ?>" title="<?php echo esc_attr( $title ); ?>" <?php endif; ?> /></div>
 						<?php endif; ?>	
 							<?php if ( ! empty( $title ) ) : ?>
-								<h4><?php echo esc_attr( $title ); ?></h4>
+								<h4><?php echo esc_html( $title ); ?></h4>
 							<?php endif; ?>
 							<?php if ( ! empty( $subtitle ) ) : ?>
-								<p class="title"><?php echo esc_attr( $subtitle ); ?></p>
+								<p class="title"><?php echo esc_html( $subtitle ); ?></p>
 							<?php endif; ?>
 							<?php if ( ! empty( $text ) ) : ?>
-								<p><?php echo esc_attr( $text ); ?></p>
+								<p><?php echo esc_html( $text ); ?></p>
 							<?php endif; ?>
 			
 					</div>

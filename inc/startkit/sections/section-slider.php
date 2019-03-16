@@ -22,13 +22,13 @@ if ( ! function_exists( 'start_startkit_slider' ) ) :
                 <div class="header-slider">
                     <div class="header-single-slider">
                         <figure>
-                            <img src="<?php echo esc_attr( $slide_image ); ?>" alt="">
+                            <img src="<?php echo esc_url( $slide_image ); ?>" alt="">
                             <figcaption>
                                 <div class="content" style="background: rgba(35, 48, 73,<?php echo $slider_opacity; ?>);">
                                     <div class="container inner-content text-left">
-                                        <h1><?php echo esc_attr( $slide_title ); ?></h1>
-                                        <p><?php echo esc_attr( $slide_description ); ?></p>
-                                        <a href="<?php echo esc_attr( $slide_btn_link ); ?>" class="boxed-btn"><?php echo esc_attr( $slide_btn_text ); ?><i class="fa fa-long-arrow-right"></i></a>
+                                        <h1><?php echo esc_html( $slide_title ); ?></h1>
+                                        <p><?php echo esc_html( $slide_description ); ?></p>
+                                        <a href="<?php echo esc_url( $slide_btn_link ); ?>" class="boxed-btn"><?php echo esc_html( $slide_btn_text ); ?><i class="fa fa-long-arrow-right"></i></a>
                                     </div>
                                 </div>
                             </figcaption>

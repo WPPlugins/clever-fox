@@ -474,6 +474,10 @@ input[type="text"], input[type="email"], input[type="url"], input[type="password
 a.page-numbers {
     color: <?php echo $primary_color; ?>;
 }
+
+.textwidget a:hover {
+    color: <?php echo $primary_color; ?>;
+}
 /*=========================================
     Secondary Color
 =========================================*/

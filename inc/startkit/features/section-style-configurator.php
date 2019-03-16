@@ -39,6 +39,7 @@ function starkit_style_configurator( $wp_customize ) {
     );
 	
 	// Enable / Disable Color
+	if ( class_exists( 'Customizer_Toggle_Control' ) ) {
 	$wp_customize->add_setting( 
 		'theme_color_enable' , 
 			array(
@@ -56,7 +57,7 @@ function starkit_style_configurator( $wp_customize ) {
 			'type'        => 'ios', // light, ios, flat
 		) 
 	));
-	
+	}
 	// Primary Theme Color
 	$wp_customize->add_setting(
 	'primary_color', 

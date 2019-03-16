@@ -22,22 +22,22 @@ if ( ! function_exists( 'startkit_info_plu' ) ) :
                 <div class="col-md-4 mb-lg-0 mb-3">
                     <div class="features-list-item first wow fadeInUp" data-wow-delay="0.1s">
                         <span class="icon"><i class="fa <?php echo esc_attr( $info_icons ); ?>"></i></span>
-                        <h4><?php echo esc_attr( $info_title ); ?></h4>
-                        <p class="small"><?php echo esc_attr( $info_description ); ?></p>
+                        <h4><?php echo esc_html( $info_title ); ?></h4>
+                        <p class="small"><?php echo esc_html( $info_description ); ?></p>
                     </div>
                 </div>
                 <div class="col-md-4 mb-md-0 mb-3">
                     <div class="features-list-item second wow fadeInUp" data-wow-delay="0.2s">
                         <span class="icon"><i class="fa <?php echo esc_attr( $info_icons2 ); ?>"></i></span>
-                        <h4><?php echo esc_attr( $info_title2 ); ?></h4>
-                        <p class="small"><?php echo esc_attr( $info_description2 ); ?></p>
+                        <h4><?php echo esc_html( $info_title2 ); ?></h4>
+                        <p class="small"><?php echo esc_html( $info_description2 ); ?></p>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="features-list-item third wow fadeInUp" data-wow-delay="0.3s">
                         <span class="icon"><i class="fa <?php echo esc_attr( $info_icons3 ); ?>"></i></span>
-                        <h4><?php echo esc_attr( $info_title3 ); ?></h4>
-                        <p class="small"><?php echo esc_attr( $info_description3 ); ?></p>
+                        <h4><?php echo esc_html( $info_title3 ); ?></h4>
+                        <p class="small"><?php echo esc_html( $info_description3 ); ?></p>
                     </div>
                 </div>
             </div>

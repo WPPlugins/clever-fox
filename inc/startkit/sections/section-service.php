@@ -71,14 +71,14 @@
 				<div class="section-header">
 					<?php if ( ! empty( $service_title ) || is_customize_preview() ) : ?>
 					<h2>
-					<?php echo $service_title; ?>
+					<?php echo esc_html($service_title); ?>
 					</h2>
 					<?php endif; ?>
 					
 					<?php if($service_description) {?>
 					
 					<p >
-					<?php echo $service_description; ?>
+					<?php echo esc_html($service_description); ?>
 					</p>
 					<?php } ?>
 				</div>
@@ -106,29 +106,17 @@
 			<div class="col-lg-3 col-md-6 col-sm-6 col-12 mb-lg-0 mb-4 ">
 				<div class="services-item wow fadeInUp" data-wow-delay="0.4s">
 					<div class="service-icon">
-								
-				<?php if ( ! empty( $icon ) ) :?>
-								
-									<i class="fa <?php echo esc_html( $icon ); ?> txt-pink"></i>
-								
-							<?php endif; ?>
-							</div>
-				<?php if ( ! empty( $title ) ) : ?>
-				
-								
-								<h4><?php echo esc_html( $title ); ?></h4>
-								
-							<?php endif; ?>
-				
-			<?php if ( ! empty( $text ) ) : ?>
-			
-						
-							<p><?php echo wp_kses( html_entity_decode( $text ), $allowed_html ); ?></p>
-						
-			
-							
+						<?php if ( ! empty( $icon ) ) :?>
+							<i class="fa <?php echo esc_html( $icon ); ?> txt-pink"></i>
 						<?php endif; ?>
-			</div>
+					</div>
+					<?php if ( ! empty( $title ) ) : ?>
+						<h4><?php echo esc_html( $title ); ?></h4>
+					<?php endif; ?>
+					<?php if ( ! empty( $text ) ) : ?>
+						<p><?php echo wp_kses( html_entity_decode( $text ), $allowed_html ); ?></p>
+					<?php endif; ?>
+				</div>
 			</div>
 			<?php
 			} }

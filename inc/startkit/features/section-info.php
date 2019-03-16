@@ -13,6 +13,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			)
 		);
 		// info Hide/ Show Setting // 
+	if ( class_exists( 'Customizer_Toggle_Control' ) ) {		
 	$wp_customize->add_setting( 
 		'hide_show_info' , 
 			array(
@@ -30,16 +31,17 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'type'        => 'ios', // light, ios, flat
 		) 
 	));
+	}
 	/*=========================================
 	Info contents Section first
 	=========================================*/
 	// info icon //
+	if ( class_exists( 'Startkit_Customizer_Icon_Picker_Control' ) ) {
 	$wp_customize->add_setting(
     	'info_icons',
     	array(
 	        'default'			=> __('fa-envelope','startkit'),
 			'capability'     	=> 'edit_theme_options',
-			//'transport'         => $selective_refresh,
 		)
 	);
 	$wp_customize->add_control(new Startkit_Customizer_Icon_Picker_Control($wp_customize,   
@@ -52,12 +54,14 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'description'    => __('', 'startkit' ),
 		))  
 	);
+	}
 	// info title //
 	$wp_customize->add_setting(
     	'info_title',
     	array(
 	        'default'			=> __('Design For Business','startkit'),
 			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'startkit_sanitize_html',
 			'transport'         => $selective_refresh,
 		)
 	);
@@ -77,6 +81,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
     	array(
 	        'default'			=> __('The chunk standard of Lorem Ipsum used since the 900s is reproduced below','startkit'),
 			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'startkit_sanitize_html',
 			'transport'         => $selective_refresh,
 		)
 	);
@@ -94,12 +99,12 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	Info contents Section second
 	=========================================*/
 	// info icon //
+	if ( class_exists( 'Startkit_Customizer_Icon_Picker_Control' ) ) {
 	$wp_customize->add_setting(
     	'info_icons2',
     	array(
 	        'default'			=> __('fa-opera','startkit'),
 			'capability'     	=> 'edit_theme_options',
-			//'transport'         => $selective_refresh,
 		)
 	);
 	
@@ -113,13 +118,14 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'description'    => __('', 'startkit' ),
 		))  
 	);
-	
+	}
 	// info title //
 	$wp_customize->add_setting(
     	'info_title2',
     	array(
 	        'default'			=> __('Develop For Work','startkit'),
 			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'startkit_sanitize_html',
 			'transport'         => $selective_refresh,
 		)
 	);
@@ -141,6 +147,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
     	array(
 	        'default'			=> __('The chunk standard of Lorem Ipsum used since the 900s is reproduced below','startkit'),
 			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'startkit_sanitize_html',
 			'transport'         => $selective_refresh,
 		)
 	);
@@ -160,12 +167,12 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 	=========================================*/
 
 	// info icon //
+	if ( class_exists( 'Startkit_Customizer_Icon_Picker_Control' ) ) {
 	$wp_customize->add_setting(
     	'info_icons3',
     	array(
 	        'default'			=> __('fa-connectdevelop','startkit'),
 			'capability'     	=> 'edit_theme_options',
-			//'transport'         => $selective_refresh,
 		)
 	);
 	$wp_customize->add_control(new Startkit_Customizer_Icon_Picker_Control($wp_customize, 
@@ -178,13 +185,14 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'description'    => __('', 'startkit' ),
 		))  
 	);
-	
+	}
 	// info title //
 	$wp_customize->add_setting(
     	'info_title3',
     	array(
 	        'default'			=> __('Maketing For Blast','startkit'),
 			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'startkit_sanitize_html',
 			'transport'         => $selective_refresh,
 		)
 	);
@@ -205,6 +213,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
     	array(
 	        'default'			=> __('The chunk standard of Lorem Ipsum used since the 900s is reproduced below','startkit'),
 			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'startkit_sanitize_html',
 			'transport'         => $selective_refresh,
 		)
 	);

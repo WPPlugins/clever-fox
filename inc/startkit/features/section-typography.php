@@ -19,6 +19,7 @@ $wp_customize->add_section(
 		'panel' => 'startkit_typography_setting',
 		'priority'       => 1,
    	) );
+	if ( class_exists( 'Customizer_Toggle_Control' ) ) {
 	$wp_customize->add_setting( 
 		'hide_show_typography' , 
 			array(
@@ -36,6 +37,7 @@ $wp_customize->add_section(
 			'type'        => 'ios', // light, ios, flat
 		) 
 	));
+	}
 	
 $font_size = array();
 for($i=9; $i<=100; $i++)
