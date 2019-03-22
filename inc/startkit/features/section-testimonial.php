@@ -15,7 +15,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 		/*=========================================
 	Testimonial Settings Section
 	=========================================*/
-	if ( class_exists( 'Customizer_Toggle_Control' ) ) {
+	if ( class_exists( 'Startkit_Customizer_Toggle_Control' ) ) {
 	$wp_customize->add_setting( 
 		'hide_show_testimonial' , 
 			array(
@@ -23,7 +23,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			'capability'     => 'edit_theme_options',
 		) 
 	);
-	$wp_customize->add_control( new Customizer_Toggle_Control( $wp_customize, 
+	$wp_customize->add_control( new Startkit_Customizer_Toggle_Control( $wp_customize, 
 	'hide_show_testimonial', 
 		array(
 			'label'	      => esc_html__( 'Hide / Show Section', 'startkit' ),

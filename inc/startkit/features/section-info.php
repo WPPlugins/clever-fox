@@ -13,7 +13,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			)
 		);
 		// info Hide/ Show Setting // 
-	if ( class_exists( 'Customizer_Toggle_Control' ) ) {		
+	if ( class_exists( 'Startkit_Customizer_Toggle_Control' ) ) {		
 	$wp_customize->add_setting( 
 		'hide_show_info' , 
 			array(
@@ -22,7 +22,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 		) 
 	);
 	
-	$wp_customize->add_control( new Customizer_Toggle_Control( $wp_customize, 
+	$wp_customize->add_control( new Startkit_Customizer_Toggle_Control( $wp_customize, 
 	'hide_show_info', 
 		array(
 			'label'	      => esc_html__( 'Hide / Show Section', 'startkit' ),

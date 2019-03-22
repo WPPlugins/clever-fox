@@ -31,6 +31,9 @@ Clever Fox WordPress plugin is licensed under the GPL3 (https://www.gnu.org/lice
 
 
 == Changelog ==
+= 1.0.7 =
+* resolve some bugs
+
 = 1.0.6 =
 * Remove unnecessary file
 

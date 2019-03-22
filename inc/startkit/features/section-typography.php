@@ -19,7 +19,7 @@ $wp_customize->add_section(
 		'panel' => 'startkit_typography_setting',
 		'priority'       => 1,
    	) );
-	if ( class_exists( 'Customizer_Toggle_Control' ) ) {
+	if ( class_exists( 'Startkit_Customizer_Toggle_Control' ) ) {
 	$wp_customize->add_setting( 
 		'hide_show_typography' , 
 			array(
@@ -28,7 +28,7 @@ $wp_customize->add_section(
 		) 
 	);
 	
-	$wp_customize->add_control( new Customizer_Toggle_Control( $wp_customize, 
+	$wp_customize->add_control( new Startkit_Customizer_Toggle_Control( $wp_customize, 
 	'hide_show_typography', 
 		array(
 			'label'	      => esc_html__( 'Enable Typography', 'startkit' ),
