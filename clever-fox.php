@@ -3,7 +3,7 @@
 Plugin Name: Clever Fox
 Plugin URI:
 Description: The Clever Fox plugin adds sections functionality to the Startkit theme and Others Nayra's Themes. This plugin for only startkit themes. Clever Fox is a plugin build to enhance the functionality of WordPress Theme made by Nayra Themes.
-Version: 1.0.7
+Version: 1.0.8
 Author: nayrathemes
 Author URI: https://nayrathemes.com
 Text Domain: clever-fox
@@ -52,14 +52,8 @@ $item_details_page = get_option('item_details_page');
 	update_option( 'item_details_page', 'Done' );
     }
 }
-//Sanatize text
+//Sainitize text
 function cleverfox_startkit_home_page_sanitize_text( $input ) {
-
-		return wp_kses_post( force_balance_tags( $input ) );
-
-}
-
-function cleverfox_innofit_home_page_sanitize_text( $input ) {
 
 		return wp_kses_post( force_balance_tags( $input ) );
 

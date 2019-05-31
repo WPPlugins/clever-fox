@@ -3,7 +3,7 @@
 Contributors: nayrathemes
 Tags: startkit, section
 Requires at least: 4.0
-Tested up to: 4.9
+Tested up to: 5.2.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -31,6 +31,9 @@ Clever Fox WordPress plugin is licensed under the GPL3 (https://www.gnu.org/lice
 
 
 == Changelog ==
+= 1.0.8 =
+* Tested With WordPress 5.2.1
+
 = 1.0.7 =
 * resolve some bugs
 
