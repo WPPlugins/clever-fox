@@ -327,6 +327,7 @@ function startkit_servicess_customize_register( $wp_customize ) {
 							'icon' => 'info',
 							'controls' => array(
 								'service_contents',	
+								'startkit_service_upgrade_to_pro',	
 							),
 						),
 						
@@ -375,6 +376,7 @@ function startkit_testimonial_customize_register( $wp_customize ) {
 							'icon' => 'info',
 							'controls' => array(
 								'testimonial_contents',
+								'startkit_testimonial_upgrade_to_pro',
 							),
 						),	
 						

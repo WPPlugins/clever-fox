@@ -82,12 +82,13 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			array(
 			 'sanitize_callback' => 'startkit_repeater_sanitize',
 			 'transport'         => $selective_refresh,
-			 'default' => json_encode( 
+			  'default' => json_encode( 
 			 array(
 				array(
 					'title'           => esc_html__( 'Idea Provide', 'startkit' ),
 					'text'            => esc_html__( 'Idea is the ipsum consecte tempor incididuntan andolore tumber tur adipisicing elit..', 'startkit' ),
 					'icon_value'	  =>  esc_html__( 'fa-lightbulb-o', 'startkit' ),
+					'choice'    => 'customizer_repeater_icon',
 					'id'              => 'customizer_repeater_service_001',
 					
 				),
@@ -95,6 +96,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 					'title'           => esc_html__( 'People Research', 'startkit' ),
 					'text'            => esc_html__( 'People is the ipsum consecte tempor incididuntan andolore tumber tur adipisicing elit.', 'startkit' ),
 					'icon_value'	  =>  esc_html__( 'fa-users', 'startkit' ),
+					'choice'    => 'customizer_repeater_icon',
 					'id'              => 'customizer_repeater_service_002',
 				
 				),
@@ -102,6 +104,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 					'title'           => esc_html__( 'Business Develop', 'startkit' ),
 					'text'            => esc_html__( 'People is the ipsum consecte tempor incididuntan andolore tumber tur adipisicing elit.', 'startkit' ),
 					'icon_value'	  =>  esc_html__( 'fa-briefcase', 'startkit' ),
+					'choice'    => 'customizer_repeater_icon',
 					'id'              => 'customizer_repeater_service_003',
 			
 				),
@@ -109,6 +112,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 					'title'           => esc_html__( 'Marketing', 'startkit' ),
 					'text'            => esc_html__( 'People is the ipsum consecte tempor incididuntan andolore tumber tur adipisicing elit.', 'startkit' ),
 					'icon_value'	  =>  esc_html__( 'fa-user-md', 'startkit' ),
+					'choice'    => 'customizer_repeater_icon',
 					'id'              => 'customizer_repeater_service_004',
 					
 				),
@@ -133,7 +137,32 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 					) 
 				) 
 			);
+			
+		
 		}
+			//Pro feature
+		class Startkit_services__section_upgrade extends WP_Customize_Control {
+			public function render_content() { ?>
+			<h3 class="customizer_service_upgrade_section" style="display: none;"><?php _e('Want to add more services? You can access unlimited services in PRO version, PRO version launching soon','startkit'); ?></h3>
+			<?php
+			}
+		}
+		
+		
+		$wp_customize->add_setting( 'startkit_service_upgrade_to_pro', array(
+			'capability'			=> 'edit_theme_options',
+			'sanitize_callback'	=> 'wp_filter_nohtml_kses',
+		));
+		$wp_customize->add_control(
+			new Startkit_services__section_upgrade(
+			$wp_customize,
+			'startkit_service_upgrade_to_pro',
+				array(
+					'section'				=> 'service_setting',
+					'settings'				=> 'startkit_service_upgrade_to_pro',
+				)
+			)
+		);
 }
 
 add_action( 'customize_register', 'startkit_service_setting' );

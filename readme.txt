@@ -31,6 +31,11 @@ Clever Fox WordPress plugin is licensed under the GPL3 (https://www.gnu.org/lice
 
 
 == Changelog ==
+= 1.0.9 =
+* Added Limitation in Service Section.
+* Added Limitation in Testimonial Section.
+* Remove custom color Feature.
+
 = 1.0.8 =
 * Tested With WordPress 5.2.1
 
