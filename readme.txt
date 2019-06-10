@@ -31,6 +31,10 @@ Clever Fox WordPress plugin is licensed under the GPL3 (https://www.gnu.org/lice
 
 
 == Changelog ==
+= 1.1 =
+* Remove Slider Background pattern
+* Changed slider opacity
+
 = 1.0.9 =
 * Added Limitation in Service Section.
 * Added Limitation in Testimonial Section.

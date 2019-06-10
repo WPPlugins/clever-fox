@@ -12,7 +12,7 @@ if ( ! function_exists( 'start_startkit_slider' ) ) :
 		$slide_description = get_theme_mod('slide_description','Randomised words which dont look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isnt anembarrassing hidden in the middle of text.');
 		$slide_btn_text = get_theme_mod('slide_btn_text','Explore More');
 		$slide_btn_link = get_theme_mod('slide_btn_link',esc_url('#'));
-		$slider_opacity					= get_theme_mod('slider_opacity'); 
+		$slider_opacity					= get_theme_mod('slider_opacity','0.3'); 
 		$hide_show_slider				= get_theme_mod('hide_show_slider','1'); 
 		
 		if($hide_show_slider == '1') {
@@ -24,7 +24,7 @@ if ( ! function_exists( 'start_startkit_slider' ) ) :
                         <figure>
                             <img src="<?php echo esc_url( $slide_image ); ?>" alt="">
                             <figcaption>
-                                <div class="content" style="background: rgba(35, 48, 73,<?php echo $slider_opacity; ?>);">
+                                <div class="content" style="background: rgba(0, 0, 0,<?php echo $slider_opacity; ?>);">
                                     <div class="container inner-content text-left">
                                         <h1><?php echo esc_html( $slide_title ); ?></h1>
                                         <p><?php echo esc_html( $slide_description ); ?></p>
