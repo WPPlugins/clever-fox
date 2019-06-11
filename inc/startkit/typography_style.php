@@ -165,11 +165,14 @@ p.small,
     font-family: 'Roboto', sans-serif;
 	font-style: <?php echo $section_tit_font_weight; ?>!important;
 	font-size:<?php echo $section_tit_font_size; ?>px!important;
+	line-height: normal !important;
+	word-break: break-word;
 }
 .section-header p {
     font-family: 'Roboto', sans-serif;
 	font-style: <?php echo $section_des_font_weight; ?>!important;
 	font-size:<?php echo $section_desc_font_size; ?>px!important;
+	line-height: normal !important;
 }
 .footer-sidebar .widget-title,.sidebar .widget-title  {
    font-size: <?php echo $h2_font_size; ?>px;

@@ -23,7 +23,7 @@ $wp_customize->add_section(
 	$wp_customize->add_setting( 
 		'hide_show_typography' , 
 			array(
-			'default' => __('off','startkit'),
+			'default' => 0,
 			'capability' => 'edit_theme_options',
 		) 
 	);
@@ -926,7 +926,7 @@ $wp_customize->add_section(
 				'label'    => __( 'Title Font Size(px)','startkit' ),
 				'input_attrs' => array(
 					'min'    => 1,
-					'max'    => 100,
+					'max'    => 50,
 					'step'   => 1,
 					//'suffix' => 'px', //optional suffix
 				),
