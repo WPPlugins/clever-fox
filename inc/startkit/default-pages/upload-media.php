@@ -5,7 +5,7 @@ $ImagePath = CLEVERFOX_PLUGIN_URL .'inc/startkit/images';
 $images = array(
 $ImagePath. '/logo.png',
 );
-$parent_post_id;
+$parent_post_id = null;
 foreach($images as $name) {
 $filename = basename($name);
 $upload_file = wp_upload_bits($filename, null, file_get_contents($name));
