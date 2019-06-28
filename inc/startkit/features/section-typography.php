@@ -1,7 +1,6 @@
 <?php
 if ( ! function_exists( 'startkit_typography_customizer' ) ) :
  function startkit_typography_customizer( $wp_customize ) {
-	$selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' : 'refresh';
 $wp_customize->add_panel( 'startkit_typography_setting', array(
 		'priority'       => 134,
 		'capability'     => 'edit_theme_options',
@@ -62,7 +61,6 @@ $wp_customize->add_section(
 				'default'           =>  'normal',
 				'capability'        =>  'edit_theme_options',
 				'sanitize_callback' =>  'sanitize_text_field',
-				'transport'         => $selective_refresh,
 			)	
 		);
 		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
@@ -80,7 +78,6 @@ $wp_customize->add_section(
 				array(
 				'default' => __( '16','startkit' ),
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 			) 
 		);
 
@@ -116,7 +113,6 @@ $wp_customize->add_section(
 				'default'           =>  'normal',
 				'capability'        =>  'edit_theme_options',
 				'sanitize_callback' =>  'sanitize_text_field',
-				'transport'         => $selective_refresh,
 			)	
 		);
 		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
@@ -135,8 +131,6 @@ $wp_customize->add_section(
 				array(
 				'default' => __( '16','startkit' ),
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
-				
 			) 
 		);
 
@@ -161,7 +155,6 @@ $wp_customize->add_section(
 				array(
 				'default' => __( '16','startkit' ),
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 			) 
 		);
 
@@ -199,7 +192,6 @@ $wp_customize->add_section(
 				'default'           =>  'normal',
 				'capability'        =>  'edit_theme_options',
 				'sanitize_callback' =>  'sanitize_text_field',
-				'transport'         => $selective_refresh,
 			)	
 		);
 		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
@@ -218,7 +210,6 @@ $wp_customize->add_section(
 				array(
 				'default' => '40',
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 			) 
 		);
 
@@ -243,7 +234,6 @@ $wp_customize->add_section(
 				array(
 				'default' => __( '50','startkit' ),
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 			) 
 		);
 
@@ -268,7 +258,6 @@ $wp_customize->add_section(
 				array(
 				'default' => 'lowercase',
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 			) 
 		);
 
@@ -300,7 +289,6 @@ $wp_customize->add_section(
 				'default'           =>  'normal',
 				'capability'        =>  'edit_theme_options',
 				'sanitize_callback' =>  'sanitize_text_field',
-				'transport'         => $selective_refresh,
 			)	
 		);
 		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
@@ -319,7 +307,6 @@ $wp_customize->add_section(
 				array(
 				'default' => __( '36','startkit' ),
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 			) 
 		);
 
@@ -344,7 +331,6 @@ $wp_customize->add_section(
 				array(
 				'default' => '46',
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 			) 
 		);
 
@@ -369,7 +355,6 @@ $wp_customize->add_section(
 				array(
 				'default' => 'lowercase',
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 			) 
 		);
 
@@ -391,7 +376,6 @@ $wp_customize->add_section(
 				'title'      => __('H3','startkit'),
 				'panel' => 'startkit_typography_setting',
 				'priority'       => 3,
-				'transport'         => $selective_refresh,
 			) 
 		);
 		
@@ -403,7 +387,6 @@ $wp_customize->add_section(
 				'default'           =>  'normal',
 				'capability'        =>  'edit_theme_options',
 				'sanitize_callback' =>  'sanitize_text_field',
-				'transport'         => $selective_refresh,
 			)	
 		);
 		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
@@ -422,8 +405,6 @@ $wp_customize->add_section(
 				array(
 				'default' => '24',
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
-				
 			) 
 		);
 
@@ -448,8 +429,6 @@ $wp_customize->add_section(
 				array(
 				'default' => '34',
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
-				
 			) 
 		);
 
@@ -474,7 +453,6 @@ $wp_customize->add_section(
 				array(
 				'default' => 'lowercase',
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 			) 
 		);
 
@@ -506,7 +484,6 @@ $wp_customize->add_section(
 				'default'           =>  'normal',
 				'capability'        =>  'edit_theme_options',
 				'sanitize_callback' =>  'sanitize_text_field',
-				'transport'         => $selective_refresh,
 			)	
 		);
 		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
@@ -525,8 +502,6 @@ $wp_customize->add_section(
 				array(
 				'default' => __( '18','startkit' ),
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
-				
 			) 
 		);
 
@@ -551,8 +526,6 @@ $wp_customize->add_section(
 				array(
 				'default' => '28',
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
-				
 			) 
 		);
 
@@ -577,7 +550,6 @@ $wp_customize->add_section(
 				array(
 				'default' => 'lowercase',
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 			) 
 		);
 
@@ -610,7 +582,6 @@ $wp_customize->add_section(
 				'default'           =>  'normal',
 				'capability'        =>  'edit_theme_options',
 				'sanitize_callback' =>  'sanitize_text_field',
-				'transport'         => $selective_refresh,
 			)	
 		);
 		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
@@ -629,8 +600,6 @@ $wp_customize->add_section(
 				array(
 				'default' =>  __( '16','startkit' ),
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
-				
 			) 
 		);
 
@@ -655,8 +624,6 @@ $wp_customize->add_section(
 				array(
 				'default' => '15',
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
-				
 			) 
 		);
 
@@ -681,7 +648,6 @@ $wp_customize->add_section(
 				array(
 				'default' => 'lowercase',
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 			) 
 		);
 
@@ -714,7 +680,6 @@ $wp_customize->add_section(
 				'default'           =>  'normal',
 				'capability'        =>  'edit_theme_options',
 				'sanitize_callback' =>  'sanitize_text_field',
-				'transport'         => $selective_refresh,
 			)	
 		);
 		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
@@ -733,8 +698,6 @@ $wp_customize->add_section(
 				array(
 				'default' => __( '16','startkit' ),
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
-				
 			) 
 		);
 
@@ -758,9 +721,7 @@ $wp_customize->add_section(
 			'h6_line_height' , 
 				array(
 				'default' => '26',
-				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
-				
+				'capability'     => 'edit_theme_options',				
 			) 
 		);
 
@@ -785,7 +746,6 @@ $wp_customize->add_section(
 				array(
 				'default' => 'lowercase',
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 			) 
 		);
 
@@ -816,7 +776,6 @@ $wp_customize->add_section(
 				'default'           =>  'normal',
 				'capability'        =>  'edit_theme_options',
 				'sanitize_callback' =>  'sanitize_text_field',
-				'transport'         => $selective_refresh,
 			)	
 		);
 		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
@@ -836,7 +795,6 @@ $wp_customize->add_section(
 				array(
 				'default' =>  __('15','startkit'),
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 				
 			) 
 		);
@@ -893,7 +851,6 @@ $wp_customize->add_section(
 				'default'           =>  'normal',
 				'capability'        =>  'edit_theme_options',
 				'sanitize_callback' =>  'sanitize_text_field',
-				'transport'         => $selective_refresh,
 			)	
 		);
 		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
@@ -913,7 +870,6 @@ $wp_customize->add_section(
 				array(
 				'default' => '36',
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 				
 			) 
 		);
@@ -940,7 +896,6 @@ $wp_customize->add_section(
 				'default'           =>  'normal',
 				'capability'        =>  'edit_theme_options',
 				'sanitize_callback' =>  'sanitize_text_field',
-				'transport'         => $selective_refresh,
 			)	
 		);
 		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
@@ -960,7 +915,6 @@ $wp_customize->add_section(
 				array(
 				'default' => __( '16','startkit' ),
 				'capability'     => 'edit_theme_options',
-				'transport'         => $selective_refresh,
 				
 			) 
 		);
@@ -982,434 +936,5 @@ $wp_customize->add_section(
 		
 }
 add_action( 'customize_register', 'startkit_typography_customizer' );
-
-
-// header selective refresh
-function startkit_home_typography_partials( $wp_customize ){
-	// h1_font_size
-	$wp_customize->selective_refresh->add_partial( 'h1_font_size', array(
-		//'selector'            => '#header-top .header-social',
-		'settings'            => 'h1_font_size',
-		'render_callback'  => 'startkit_home_h1_typography_render_callback',
-	
-	) );
-	
-	// h1_font_weight
-	$wp_customize->selective_refresh->add_partial( 'h1_font_weight', array(
-		'settings'            => 'h1_font_weight',
-		'render_callback'  => 'startkit_home_h1_font_weight_render_callback',
-	
-	) );
-	
-	// h1_line_height
-	$wp_customize->selective_refresh->add_partial( 'h1_line_height', array(
-		'settings'            => 'h1_line_height',
-		'render_callback'  => 'startkit_home_h1_line_height_render_callback',
-	
-	) );
-	
-	// h1_text_transform
-	$wp_customize->selective_refresh->add_partial( 'h1_text_transform', array(
-		'settings'            => 'h1_text_transform',
-		'render_callback'  => 'startkit_home_h1_text_transform_render_callback',
-	
-	) );
-	
-	// h2_font_size
-	$wp_customize->selective_refresh->add_partial( 'h2_font_size', array(
-		//'selector'            => '#header-top .header-social',
-		'settings'            => 'h2_font_size',
-		'render_callback'  => 'startkit_home_typography_render_callback',
-	
-	) );
-	
-	// h2_font_weight
-	$wp_customize->selective_refresh->add_partial( 'h2_font_weight', array(
-		'settings'            => 'h2_font_weight',
-		'render_callback'  => 'startkit_home_h2_font_weight_render_callback',
-	
-	) );
-	
-	// h2_line_height
-	$wp_customize->selective_refresh->add_partial( 'h2_line_height', array(
-		'settings'            => 'h2_line_height',
-		'render_callback'  => 'startkit_home_h2_line_height_render_callback',
-	
-	) );
-	
-	// h2_text_transform
-	$wp_customize->selective_refresh->add_partial( 'h2_text_transform', array(
-		'settings'            => 'h2_text_transform',
-		'render_callback'  => 'startkit_home_h2_text_transform_render_callback',
-	
-	) );
-	
-	// h3_font_size
-	$wp_customize->selective_refresh->add_partial( 'h3_font_size', array(
-		//'selector'            => '#header-top .header-social',
-		'settings'            => 'h3_font_size',
-		'render_callback'  => 'startkit_home_h3_typography_render_callback',
-	
-	) );
-	
-	// h3_font_weight
-	$wp_customize->selective_refresh->add_partial( 'h3_font_weight', array(
-		'settings'            => 'h3_font_weight',
-		'render_callback'  => 'startkit_home_h3_font_weight_render_callback',
-	
-	) );
-	
-	// h3_line_height
-	$wp_customize->selective_refresh->add_partial( 'h3_line_height', array(
-		'settings'            => 'h3_line_height',
-		'render_callback'  => 'startkit_home_h3_line_height_render_callback',
-	
-	) );
-	
-	// h3_text_transform
-	$wp_customize->selective_refresh->add_partial( 'h3_text_transform', array(
-		'settings'            => 'h3_text_transform',
-		'render_callback'  => 'startkit_home_h3_text_transform_render_callback',
-	
-	) );
-
-	// h4_font_size
-	$wp_customize->selective_refresh->add_partial( 'h4_font_size', array(
-		//'selector'            => '#header-top .header-social',
-		'settings'            => 'h4_font_size',
-		'render_callback'  => 'startkit_home_h4_typography_render_callback',
-	
-	) );
-	
-	// h4_font_weight
-	$wp_customize->selective_refresh->add_partial( 'h4_font_weight', array(
-		'settings'            => 'h4_font_weight',
-		'render_callback'  => 'startkit_home_h4_font_weight_render_callback',
-	
-	) );
-	
-	// h4_line_height
-	$wp_customize->selective_refresh->add_partial( 'h4_line_height', array(
-		'settings'            => 'h4_line_height',
-		'render_callback'  => 'startkit_home_h4_line_height_render_callback',
-	
-	) );
-	
-	// h4_text_transform
-	$wp_customize->selective_refresh->add_partial( 'h4_text_transform', array(
-		'settings'            => 'h4_text_transform',
-		'render_callback'  => 'startkit_home_h4_text_transform_render_callback',
-	
-	) );
-	
-	// h5_font_size
-	$wp_customize->selective_refresh->add_partial( 'h5_font_size', array(
-		'settings'            => 'h5_font_size',
-		'render_callback'  => 'startkit_home_h5_typography_render_callback',
-	) );
-	
-	// h5_font_weight
-	$wp_customize->selective_refresh->add_partial( 'h5_font_weight', array(
-		'settings'            => 'h5_font_weight',
-		'render_callback'  => 'startkit_home_h5_font_weight_render_callback',
-	
-	) );
-	
-	// h5_line_height
-	$wp_customize->selective_refresh->add_partial( 'h5_line_height', array(
-		'settings'            => 'h5_line_height',
-		'render_callback'  => 'startkit_home_h5_line_height_render_callback',
-	
-	) );
-	
-	// h5_text_transform
-	$wp_customize->selective_refresh->add_partial( 'h5_text_transform', array(
-		'settings'            => 'h5_text_transform',
-		'render_callback'  => 'startkit_home_h5_text_transform_render_callback',
-	
-	) );
-	
-	// h6_font_size
-	$wp_customize->selective_refresh->add_partial( 'h6_font_size', array(
-		//'selector'            => '#header-top .header-social',
-		'settings'            => 'h6_font_size',
-		'render_callback'  => 'startkit_home_h6_typography_render_callback',
-	
-	) );
-	
-	// h6_font_weight
-	$wp_customize->selective_refresh->add_partial( 'h6_font_weight', array(
-		'settings'            => 'h6_font_weight',
-		'render_callback'  => 'startkit_home_h6_font_weight_render_callback',
-	
-	) );
-	
-	// h6_line_height
-	$wp_customize->selective_refresh->add_partial( 'h6_line_height', array(
-		'settings'            => 'h6_line_height',
-		'render_callback'  => 'startkit_home_h6_line_height_render_callback',
-	
-	) );
-	
-	// h6_text_transform
-	$wp_customize->selective_refresh->add_partial( 'h6_text_transform', array(
-		'settings'            => 'h6_text_transform',
-		'render_callback'  => 'startkit_home_h6_text_transform_render_callback',
-	
-	) );
-	
-	// para_font_weight
-	$wp_customize->selective_refresh->add_partial( 'para_font_weight', array(
-		'settings'            => 'para_font_weight',
-		'render_callback'  => 'startkit_home_para_font_weight_render_callback',
-	
-	) );
-	
-	// paragraph_font_size
-	$wp_customize->selective_refresh->add_partial( 'paragraph_font_size', array(
-		'settings'            => 'paragraph_font_size',
-		'render_callback'  => 'startkit_home_paragraph_font_size_render_callback',
-	
-	) );
-	
-	// paragraph_line_height
-	$wp_customize->selective_refresh->add_partial( 'paragraph_line_height', array(
-		'settings'            => 'paragraph_line_height',
-		'render_callback'  => 'startkit_home_paragraph_line_height_render_callback',
-	
-	) );
-	
-	// menu_font_weight
-	$wp_customize->selective_refresh->add_partial( 'menu_font_weight', array(
-		'settings'            => 'menu_font_weight',
-		'render_callback'  => 'startkit_home_menu_font_weight_render_callback',
-	
-	) );
-	
-	// menu_font_size
-	$wp_customize->selective_refresh->add_partial( 'menu_font_size', array(
-		'settings'            => 'menu_font_size',
-		//'selector'            => '.main-menu ul',
-		'render_callback'  => 'startkit_home_menu_font_size_render_callback',
-	
-	) );
-	
-	// section_des_font_weight
-	$wp_customize->selective_refresh->add_partial( 'section_des_font_weight', array(
-		'settings'            => 'section_des_font_weight',
-		'render_callback'  => 'startkit_home_section_des_font_weight_render_callback',
-	
-	) );
-	
-	// section_desc_font_size
-	$wp_customize->selective_refresh->add_partial( 'section_desc_font_size', array(
-		'settings'            => 'section_desc_font_size',
-		'render_callback'  => 'startkit_home_section_desc_font_size_render_callback',
-	
-	) );
-	// section_tit_font_weight
-	$wp_customize->selective_refresh->add_partial( 'section_tit_font_weight', array(
-		'settings'            => 'section_tit_font_weight',
-		'render_callback'  => 'startkit_home_section_section_tit_font_weight_render_callback',
-	
-	) );
-	
-	// section_tit_font_size
-	$wp_customize->selective_refresh->add_partial( 'section_tit_font_size', array(
-		'settings'            => 'section_tit_font_size',
-		'render_callback'  => 'startkit_home_section_section_tit_font_size_render_callback',
-	
-	) );
-	// body_font_size
-	$wp_customize->selective_refresh->add_partial( 'body_font_size', array(
-		'settings'            => 'body_font_size',
-		'render_callback'  => 'startkit_home_section_body_font_size_render_callback',
-	
-	) );
-	
-	// body_typography_font_weight
-	$wp_customize->selective_refresh->add_partial( 'body_typography_font_weight', array(
-		'settings'            => 'body_typography_font_weight',
-		'render_callback'  => 'startkit_home_section_body_typography_font_weight_render_callback',
-	
-	) );
-	// widget_font_weight
-	$wp_customize->selective_refresh->add_partial( 'widget_font_weight', array(
-		'settings'            => 'widget_font_weight',
-		'render_callback'  => 'startkit_home_widget_font_weight_size_render_callback',
-	
-	) );
-	
-	// widget_font_size
-	$wp_customize->selective_refresh->add_partial( 'widget_font_size', array(
-		'settings'            => 'widget_font_size',
-		'render_callback'  => 'startkit_home_widget_font_size_render_callback',
-	
-	) );
-	
-	
-	}
-
-add_action( 'customize_register', 'startkit_home_typography_partials' );
 endif;
-// h1_font_size
-function startkit_home_h1_typography_render_callback() {
-	return get_theme_mod( 'h1_font_size' );
-}
-
-// h1_font_weight 
-function startkit_home_h1_font_weight_render_callback() {
-	return get_theme_mod( 'h1_font_weight' );
-}
-// h1_line_height 
-function startkit_home_h1_line_height_render_callback() {
-	return get_theme_mod( 'h1_line_height' );
-}
-// h1_text_transform
-function startkit_home_h1_text_transform_render_callback() {
-	return get_theme_mod( 'h1_text_transform' );
-}
-
-// h2_font_size
-function startkit_home_typography_render_callback() {
-	return get_theme_mod( 'h2_font_size' );
-}
-
-// h2_font_weight 
-function startkit_home_h2_font_weight_render_callback() {
-	return get_theme_mod( 'h2_font_weight' );
-}
-// h2_line_height 
-function startkit_home_h2_line_height_render_callback() {
-	return get_theme_mod( 'h2_line_height' );
-}
-// h2_text_transform
-function startkit_home_h2_text_transform_render_callback() {
-	return get_theme_mod( 'h2_text_transform' );
-}
-
-// h3_font_size
-function startkit_home_h3_typography_render_callback() {
-	return get_theme_mod( 'h3_font_size' );
-}
-
-// h3_font_weight 
-function startkit_home_h3_font_weight_render_callback() {
-	return get_theme_mod( 'h3_font_weight' );
-}
-// h3_line_height 
-function startkit_home_h3_line_height_render_callback() {
-	return get_theme_mod( 'h3_line_height' );
-}
-// h3_text_transform
-function startkit_home_h3_text_transform_render_callback() {
-	return get_theme_mod( 'h3_text_transform' );
-}
-
-// h4_font_size
-function startkit_home_h4_typography_render_callback() {
-	return get_theme_mod( 'h4_font_size' );
-}
-
-// h4_font_weight 
-function startkit_home_h4_font_weight_render_callback() {
-	return get_theme_mod( 'h4_font_weight' );
-}
-// h3_line_height 
-function startkit_home_h4_line_height_render_callback() {
-	return get_theme_mod( 'h4_line_height' );
-}
-// h3_text_transform
-function startkit_home_h4_text_transform_render_callback() {
-	return get_theme_mod( 'h4_text_transform' );
-}
-
-// h5_font_size
-function startkit_home_h5_typography_render_callback() {
-	return get_theme_mod( 'h5_font_size' );
-}
-
-// h5_font_weight 
-function startkit_home_h5_font_weight_render_callback() {
-	return get_theme_mod( 'h5_font_weight' );
-}
-// h5_line_height 
-function startkit_home_h5_line_height_render_callback() {
-	return get_theme_mod( 'h5_line_height' );
-}
-// h5_text_transform
-function startkit_home_h5_text_transform_render_callback() {
-	return get_theme_mod( 'h5_text_transform' );
-}
-
-// h6_font_size
-function startkit_home_h6_typography_render_callback() {
-	return get_theme_mod( 'h6_font_size' );
-}
-
-// h6_font_weight 
-function startkit_home_h6_font_weight_render_callback() {
-	return get_theme_mod( 'h6_font_weight' );
-}
-// h6_line_height 
-function startkit_home_h6_line_height_render_callback() {
-	return get_theme_mod( 'h6_line_height' );
-}
-// h6_text_transform
-function startkit_home_h6_text_transform_render_callback() {
-	return get_theme_mod( 'h6_text_transform' );
-}
-
-// para_font_weight 
-function startkit_home_para_font_weight_render_callback() {
-	return get_theme_mod( 'para_font_weight' );
-}
-// paragraph_font_size 
-function startkit_home_paragraph_font_size_render_callback() {
-	return get_theme_mod( 'paragraph_font_size' );
-}
-// paragraph_line_height
-function startkit_home_paragraph_line_height_render_callback() {
-	return get_theme_mod( 'paragraph_line_height' );
-}
-// menu_font_weight 
-function startkit_home_menu_font_weight_render_callback() {
-	return get_theme_mod( 'menu_font_weight' );
-}
-// menu_font_size
-function startkit_home_menu_font_size_render_callback() {
-	return get_theme_mod( 'menu_font_size' );
-}
-// section_des_font_weight 
-function startkit_home_section_des_font_weight_render_callback() {
-	return get_theme_mod( 'section_des_font_weight' );
-}
-// section_desc_font_size
-function startkit_home_section_desc_font_size_render_callback() {
-	return get_theme_mod( 'section_desc_font_size' );
-}
-// section_tit_font_weight 
-function startkit_home_section_section_tit_font_weight_render_callback() {
-	return get_theme_mod( 'section_tit_font_weight' );
-}
-// section_tit_font_size
-function startkit_home_section_section_tit_font_size_render_callback() {
-	return get_theme_mod( 'section_tit_font_size' );
-}
-// body_font_size
-function startkit_home_section_body_font_size_render_callback() {
-	return get_theme_mod( 'body_font_size' );
-}
-// body_typography_font_weight
-function startkit_home_section_body_typography_font_weight_render_callback() {
-	return get_theme_mod( 'body_typography_font_weight' );
-}
-// widget_font_weight
-function startkit_home_widget_font_weight_size_render_callback() {
-	return get_theme_mod( 'widget_font_weight' );
-}
-// widget_font_size
-function startkit_home_widget_font_size_render_callback() {
-	return get_theme_mod( 'widget_font_size' );
-}
 ?>
