@@ -3,7 +3,7 @@
 Plugin Name: Clever Fox
 Plugin URI:
 Description: The Clever Fox plugin adds sections functionality to the Startkit theme and Others Nayra's Themes. This plugin for only startkit themes. Clever Fox is a plugin build to enhance the functionality of WordPress Theme made by Nayra Themes.
-Version: 1.1.3
+Version: 1.1.4
 Author: nayrathemes
 Author URI: https://nayrathemes.com
 Text Domain: clever-fox
@@ -13,7 +13,7 @@ define( 'CLEVERFOX_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
 function cleverfox_activate() {
 	$theme = wp_get_theme(); // gets the current theme
-			
+		if ( 'StartKit' == $theme->name){	
 			 require_once('inc/startkit/features/section-slider.php');
 			 require_once('inc/startkit/features/section-info.php');
 			 require_once('inc/startkit/features/section-service.php');
@@ -25,36 +25,83 @@ function cleverfox_activate() {
 			 require_once('inc/startkit/sections/section-testimonial.php');
 			 require_once('inc/startkit/typography_style.php');
 			 require_once('inc/startkit/features/section-typography.php');
-/**
- * Load Custom select control in Customizer
- */
-define( 'OUR_DIRECTORY', plugin_dir_url( __FILE__ ) . '/inc/startkit/custom-controls/' );
-define( 'OUR_DIRECTORY_URI', plugin_dir_url( __FILE__ ) . '/inc/startkit/custom-controls/' );
-if ( class_exists( 'WP_Customize_Control' ) ) {
-require_once('inc/startkit/custom-controls/controls/range-validator/range-control.php');	
-require_once('inc/startkit/custom-controls/controls/select/select-control.php');
-require_once('inc/startkit/custom-controls/Tabs/class/startkit-customize-control-tabs.php');
-require_once('inc/startkit/custom-controls/category/category-dropdown-custom-control.php');
-}
-}
+			/**
+			 * Load Custom select control in Customizer
+			 */
+			define( 'OUR_DIRECTORY', plugin_dir_url( __FILE__ ) . '/inc/startkit/custom-controls/' );
+			define( 'OUR_DIRECTORY_URI', plugin_dir_url( __FILE__ ) . '/inc/startkit/custom-controls/' );
+			if ( class_exists( 'WP_Customize_Control' ) ) {
+				require_once('inc/startkit/custom-controls/controls/range-validator/range-control.php');	
+				require_once('inc/startkit/custom-controls/controls/select/select-control.php');
+				require_once('inc/startkit/custom-controls/Tabs/class/startkit-customize-control-tabs.php');
+				require_once('inc/startkit/custom-controls/category/category-dropdown-custom-control.php');
+			}
+		}
+		if( 'Hantus' == $theme->name){
+			require_once('inc/hantus/features/navigation.php');
+			require_once('inc/hantus/features/section-slider.php');
+			require_once('inc/hantus/features/section-info.php');
+			require_once('inc/hantus/features/section-service.php');
+			require_once('inc/hantus/features/section-testimonial.php');
+			require_once('inc/hantus/sections/section-slider.php');
+			require_once('inc/hantus/sections/section-info.php');
+			require_once('inc/hantus/sections/section-service.php');
+			require_once('inc/hantus/sections/section-testimonial.php');
+			require_once('inc/hantus/features/section-typography.php');
+			require_once('inc/hantus/typography_style.php');
+			/**
+			 * Load Custom select control in Customizer
+			 */
+			define( 'OUR_DIRECTORY', plugin_dir_url( __FILE__ ) . '/inc/custom-controls/' );
+			define( 'OUR_DIRECTORY_URI', plugin_dir_url( __FILE__ ) . '/inc/custom-controls/' );
+			if ( class_exists( 'WP_Customize_Control' ) ) {
+				require_once('inc/custom-controls/controls/range-validator/range-control.php');	
+				require_once('inc/custom-controls/controls/select/select-control.php');
+				require_once('inc/custom-controls/Tabs/class/cleverfox-customize-control-tabs.php');
+				require_once('inc/custom-controls/category/category-dropdown-custom-control.php');
+			}
+		}
+	}
 add_action( 'init', 'cleverfox_activate' );
 
-$theme = wp_get_theme();	
-register_activation_hook( __FILE__, 'cleverfox_install_function');
-function cleverfox_install_function()
-{	
-$item_details_page = get_option('item_details_page'); 
-    if(!$item_details_page){
-	require_once('inc/startkit/default-pages/upload-media.php');
-	require_once('inc/startkit/default-pages/home-page.php');
-	require_once('inc/startkit/default-widgets/default-widget.php');
-	update_option( 'item_details_page', 'Done' );
-    }
+$theme = wp_get_theme();
+
+//Startkit 
+if ( 'StartKit' == $theme->name){	
+	register_activation_hook( __FILE__, 'cleverfox_install_function');
+	function cleverfox_install_function()
+	{	
+		$item_details_page = get_option('item_details_page'); 
+		if(!$item_details_page){
+			require_once('inc/startkit/default-pages/upload-media.php');
+			require_once('inc/startkit/default-pages/home-page.php');
+			require_once('inc/startkit/default-widgets/default-widget.php');
+			update_option( 'item_details_page', 'Done' );
+		}
+	}
 }
-//Sanatize text
+
+//Hantus
+if ( 'Hantus' == $theme->name){
+	register_activation_hook( __FILE__, 'cleverfox_install_function');
+	function cleverfox_install_function()
+	{	
+		$item_details_page = get_option('item_details_page'); 
+		if(!$item_details_page){
+			require_once('inc/hantus/default-pages/upload-media.php');
+			require_once('inc/hantus/default-pages/home-page.php');
+			require_once('inc/hantus/default-widgets/default-widget.php');
+			update_option( 'item_details_page', 'Done' );
+		}
+	}
+}
+
+//Startkit Sainitize text
 function cleverfox_startkit_home_page_sanitize_text( $input ) {
-
 		return wp_kses_post( force_balance_tags( $input ) );
-
-}
+	}
+//Hantus Sainitize text
+function cleverfox_hantus_home_page_sanitize_text( $input ) {
+		return wp_kses_post( force_balance_tags( $input ) );
+	}
 ?>
