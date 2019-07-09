@@ -31,6 +31,9 @@ Clever Fox WordPress plugin is licensed under the GPL3 (https://www.gnu.org/lice
 
 
 == Changelog ==
+= 1.1.5 =
+* Added Upgrade to Pro Link of StartKit Theme
+
 = 1.1.4 =
 * Hantus Theme Functionality Added
 
