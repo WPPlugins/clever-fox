@@ -63,7 +63,7 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 		'body_typography_font_weight', array(
 				'label' => __('Font Style','spicepress'),
 				'section' => 'Body_typography',
@@ -82,7 +82,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'body_font_size', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'body_font_size', 
 			array(
 				'section'  => 'Body_typography',
 				'settings' => 'body_font_size',
@@ -115,7 +115,7 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 		'para_font_weight', array(
 				'label' => __('Font Style','startkit'),
 				'section' => 'paragraph_typography',
@@ -135,7 +135,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'paragraph_font_size', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'paragraph_font_size', 
 			array(
 				'section'  => 'paragraph_typography',
 				'settings' => 'paragraph_font_size',
@@ -159,7 +159,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'paragraph_line_height', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'paragraph_line_height', 
 			array(
 				'section'  => 'paragraph_typography',
 				'settings' => 'paragraph_line_height',
@@ -194,7 +194,7 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 		'h1_font_weight', array(
 				'label' => __('Font Style','startkit'),
 				'section' => 'H1_typography',
@@ -214,7 +214,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'h1_font_size', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'h1_font_size', 
 			array(
 				'section'  => 'H1_typography',
 				'settings' => 'h1_font_size',
@@ -238,7 +238,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'h1_line_height', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'h1_line_height', 
 			array(
 				'section'  => 'H1_typography',
 				'settings' => 'h1_line_height',
@@ -261,7 +261,7 @@ $wp_customize->add_section(
 			) 
 		);
 
-	$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 	'h1_text_transform' , 
 		array(
 			'label'          => __( 'Text Transform', 'startkit' ),
@@ -291,7 +291,7 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 		'h2_font_weight', array(
 				'label' => __('Font Style','startkit'),
 				'section' => 'H2_typography',
@@ -311,7 +311,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'h2_font_size', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'h2_font_size', 
 			array(
 				'section'  => 'H2_typography',
 				'settings' => 'h2_font_size',
@@ -335,7 +335,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'h2_line_height', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'h2_line_height', 
 			array(
 				'section'  => 'H2_typography',
 				'settings' => 'h2_line_height',
@@ -358,7 +358,7 @@ $wp_customize->add_section(
 			) 
 		);
 
-	$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 	'h2_text_transform' , 
 		array(
 			'label'          => __( 'Text Transform', 'startkit' ),
@@ -389,7 +389,7 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 		'h3_font_weight', array(
 				'label' => __('Font Style','startkit'),
 				'section' => 'H3_typography',
@@ -409,7 +409,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'h3_font_size', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'h3_font_size', 
 			array(
 				'section'  => 'H3_typography',
 				'settings' => 'h3_font_size',
@@ -433,7 +433,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'h3_line_height', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'h3_line_height', 
 			array(
 				'section'  => 'H3_typography',
 				'settings' => 'h3_line_height',
@@ -456,7 +456,7 @@ $wp_customize->add_section(
 			) 
 		);
 
-	$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 	'h3_text_transform' , 
 		array(
 			'label'          => __( 'Text Transform', 'startkit' ),
@@ -486,7 +486,7 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 		'h4_font_weight', array(
 				'label' => __('Font Style','startkit'),
 				'section' => 'H4_typography',
@@ -506,7 +506,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'h4_font_size', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'h4_font_size', 
 			array(
 				'section'  => 'H4_typography',
 				'settings' => 'h4_font_size',
@@ -530,7 +530,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'h4_line_height', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'h4_line_height', 
 			array(
 				'section'  => 'H4_typography',
 				'settings' => 'h4_line_height',
@@ -553,7 +553,7 @@ $wp_customize->add_section(
 			) 
 		);
 
-	$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 	'h4_text_transform' , 
 		array(
 			'label'          => __( 'Text Transform', 'startkit' ),
@@ -584,7 +584,7 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 		'h5_font_weight', array(
 				'label' => __('Font Style','startkit'),
 				'section' => 'H5_typography',
@@ -604,7 +604,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'h5_font_size', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'h5_font_size', 
 			array(
 				'section'  => 'H5_typography',
 				'settings' => 'h5_font_size',
@@ -628,7 +628,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'h5_line_height', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'h5_line_height', 
 			array(
 				'section'  => 'H5_typography',
 				'settings' => 'h5_line_height',
@@ -651,7 +651,7 @@ $wp_customize->add_section(
 			) 
 		);
 
-	$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 	'h5_text_transform' , 
 		array(
 			'label'          => __( 'Text Transform', 'startkit' ),
@@ -682,7 +682,7 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 		'h6_font_weight', array(
 				'label' => __('Font Style','startkit'),
 				'section' => 'H6_typography',
@@ -702,7 +702,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'h6_font_size', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'h6_font_size', 
 			array(
 				'section'  => 'H6_typography',
 				'settings' => 'h6_font_size',
@@ -726,7 +726,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'h6_line_height', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'h6_line_height', 
 			array(
 				'section'  => 'H6_typography',
 				'settings' => 'h6_line_height',
@@ -749,7 +749,7 @@ $wp_customize->add_section(
 			) 
 		);
 
-	$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 	'h6_text_transform' , 
 		array(
 			'label'          => __( 'Text Transform', 'startkit' ),
@@ -778,7 +778,7 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 				'menu_font_weight',
 				array(
 					'label' => __('Font Style','startkit'),
@@ -800,7 +800,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'menu_font_size', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'menu_font_size', 
 			array(
 				'section'  => 'menu_typography',
 				'settings' => 'menu_font_size',
@@ -824,7 +824,7 @@ $wp_customize->add_section(
 			) 
 		);
 
-	$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 	'menu_text_transform' , 
 		array(
 			'label'          => __( 'Text Transform', 'startkit' ),
@@ -853,7 +853,7 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 				'section_tit_font_weight',
 				array(
 					'label' => __(' Title Font Style','startkit'),
@@ -875,7 +875,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'section_tit_font_size', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'section_tit_font_size', 
 			array(
 				'section'  => 'section_typography',
 				'settings' => 'section_tit_font_size',
@@ -898,7 +898,7 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Startkit_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
 				'section_des_font_weight',
 				array(
 					'label' => __('Description Font Style','startkit'),
@@ -920,7 +920,7 @@ $wp_customize->add_section(
 		);
 
 		$wp_customize->add_control( 
-		new startkit_Customizer_Range_Control( $wp_customize, 'section_desc_font_size', 
+		new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'section_desc_font_size', 
 			array(
 				'section'  => 'section_typography',
 				'settings' => 'section_desc_font_size',

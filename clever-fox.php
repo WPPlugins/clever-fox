@@ -3,7 +3,7 @@
 Plugin Name: Clever Fox
 Plugin URI:
 Description: The Clever Fox plugin adds sections functionality to the Startkit theme and Others Nayra's Themes. This plugin for only startkit themes. Clever Fox is a plugin build to enhance the functionality of WordPress Theme made by Nayra Themes.
-Version: 1.1.6
+Version: 1.1.8
 Author: nayrathemes
 Author URI: https://nayrathemes.com
 Text Domain: clever-fox
@@ -12,6 +12,18 @@ define( 'CLEVERFOX_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'CLEVERFOX_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
 function cleverfox_activate() {
+	
+	/**
+	 * Load Custom control in Customizer
+	 */
+	define( 'OUR_DIRECTORY', plugin_dir_url( __FILE__ ) . '/inc/custom-controls/' );
+	define( 'OUR_DIRECTORY_URI', plugin_dir_url( __FILE__ ) . '/inc/custom-controls/' );
+	if ( class_exists( 'WP_Customize_Control' ) ) {
+		require_once('inc/custom-controls/controls/range-validator/range-control.php');	
+		require_once('inc/custom-controls/controls/select/select-control.php');
+		require_once('inc/custom-controls/Tabs/class/cleverfox-customize-control-tabs.php');
+	}
+	
 	$theme = wp_get_theme(); // gets the current theme
 		if ( 'StartKit' == $theme->name){	
 			 require_once('inc/startkit/features/section-slider.php');
@@ -25,16 +37,6 @@ function cleverfox_activate() {
 			 require_once('inc/startkit/sections/section-testimonial.php');
 			 require_once('inc/startkit/typography_style.php');
 			 require_once('inc/startkit/features/section-typography.php');
-			/**
-			 * Load Custom select control in Customizer
-			 */
-			define( 'OUR_DIRECTORY', plugin_dir_url( __FILE__ ) . '/inc/startkit/custom-controls/' );
-			define( 'OUR_DIRECTORY_URI', plugin_dir_url( __FILE__ ) . '/inc/startkit/custom-controls/' );
-			if ( class_exists( 'WP_Customize_Control' ) ) {
-				require_once('inc/startkit/custom-controls/controls/range-validator/range-control.php');	
-				require_once('inc/startkit/custom-controls/controls/select/select-control.php');
-				require_once('inc/custom-controls/Tabs/class/cleverfox-customize-control-tabs.php');
-			}
 		}
 		if( 'Hantus' == $theme->name){
 			require_once('inc/hantus/features/navigation.php');
@@ -48,16 +50,6 @@ function cleverfox_activate() {
 			require_once('inc/hantus/sections/section-testimonial.php');
 			require_once('inc/hantus/features/section-typography.php');
 			require_once('inc/hantus/typography_style.php');
-			/**
-			 * Load Custom select control in Customizer
-			 */
-			define( 'OUR_DIRECTORY', plugin_dir_url( __FILE__ ) . '/inc/custom-controls/' );
-			define( 'OUR_DIRECTORY_URI', plugin_dir_url( __FILE__ ) . '/inc/custom-controls/' );
-			if ( class_exists( 'WP_Customize_Control' ) ) {
-				require_once('inc/custom-controls/controls/range-validator/range-control.php');	
-				require_once('inc/custom-controls/controls/select/select-control.php');
-				require_once('inc/custom-controls/Tabs/class/cleverfox-customize-control-tabs.php');
-			}
 		}
 	}
 add_action( 'init', 'cleverfox_activate' );

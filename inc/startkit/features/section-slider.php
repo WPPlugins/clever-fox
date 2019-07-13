@@ -143,7 +143,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 		) 
 	);
 	$wp_customize->add_control( 
-	new startkit_Customizer_Range_Control( $wp_customize, 'slider_opacity', 
+	new Cleverfox_Customizer_Range_Slider_Control( $wp_customize, 'slider_opacity', 
 		array(
 			'section'  => 'slider_setting',
 			'settings' => 'slider_opacity',
