@@ -6,12 +6,39 @@ if ( ! function_exists( 'start_startkit_slider' ) ) :
 
 	function start_startkit_slider() {
 		
-		$slide_image = get_theme_mod('slide_image',CLEVERFOX_PLUGIN_URL .'inc/startkit/images/slider/slider.jpg');
-		$slide_title = get_theme_mod('slide_title','Strengths of Successful Businesses');
-		
-		$slide_description = get_theme_mod('slide_description','Randomised words which dont look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isnt anembarrassing hidden in the middle of text.');
-		$slide_btn_text = get_theme_mod('slide_btn_text','Explore More');
-		$slide_btn_link = get_theme_mod('slide_btn_link',esc_url('#'));
+	function startkit_get_slider_default() {
+	return apply_filters(
+		'startkit_get_slider_default', json_encode(
+			 array(
+				array(
+					"image_url" => CLEVERFOX_PLUGIN_URL .'inc/startkit/images/slider/slider01.jpg' ,
+					"link" => "#", "title" => "Strengths of Successful Businesses", 
+					"text" => "Randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anembarrassing hidden in the middle of text.", 
+					"text2" => "Explore More",
+					"id" => "customizer_repeater_00070" ), 
+					
+					array("image_url" => CLEVERFOX_PLUGIN_URL .'inc/startkit/images/slider/slider02.jpg',
+					"link" => "#", "title" => "Strengths of Successful Businesses", 
+					"text" => "Randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anembarrassing hidden in the middle of text.", 
+					"text2" => "Explore More",
+					"id" => "customizer_repeater_00071" ), 
+					
+					array(
+					"image_url" => CLEVERFOX_PLUGIN_URL .'inc/startkit/images/slider/slider03.jpg',
+					"link" => "#",
+					"title" => "Strengths of Successful Businesses", 
+					"text" => "Randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anembarrassing hidden in the middle of text.", 
+					"text2" => "Explore More",
+					"id" => "customizer_repeater_00072" ),
+			)
+		)
+	);
+}
+		$default_content = null;
+		if ( current_user_can( 'edit_theme_options' ) ) {
+				$default_content = startkit_get_slider_default();
+			}
+		$slider							= get_theme_mod('slider',$default_content); 
 		$slider_opacity					= get_theme_mod('slider_opacity','0.3'); 
 		$hide_show_slider				= get_theme_mod('hide_show_slider','1'); 
 		
@@ -20,20 +47,44 @@ if ( ! function_exists( 'start_startkit_slider' ) ) :
 	  <div class="row" id="lite-slite">
             <div class="col-md-12">
                 <div class="header-slider">
+					<?php
+						if ( ! empty( $slider ) ) {
+						$allowed_html = array(
+						'br'     => array(),
+						'em'     => array(),
+						'strong' => array(),
+						'b'      => array(),
+						'i'      => array(),
+						);
+						$slider = json_decode( $slider );
+						foreach ( $slider as $slide_item ) {
+							$title = ! empty( $slide_item->title ) ? apply_filters( 'startkit_translate_single_string', $slide_item->title, 'slider section' ) : '';
+							$text = ! empty( $slide_item->text ) ? apply_filters( 'startkit_translate_single_string', $slide_item->text, 'slider section' ) : '';
+							$button = ! empty( $slide_item->text2) ? apply_filters( 'startkit_translate_single_string', $slide_item->text2,'Learn More' ) : 'Read More';
+							$link = ! empty( $slide_item->link ) ? apply_filters( 'startkit_translate_single_string', $slide_item->link, 'slider section' ) : '';
+							$image = ! empty( $slide_item->image_url ) ? apply_filters( 'startkit_translate_single_string', $slide_item->image_url, 'slider section' ) : '';
+					?>
                     <div class="header-single-slider">
-                        <figure>
-                            <img src="<?php echo esc_url( $slide_image ); ?>" alt="">
+                      <figure>
+							<?php if ( ! empty( $image ) ) : ?>
+                            <img src="<?php echo esc_url( $image ); ?>" <?php if ( ! empty( $title ) ) : ?> alt="<?php echo esc_attr( $title ); ?>" title="<?php echo esc_attr( $title ); ?>" <?php endif; ?> />
+							<?php endif; ?>
                             <figcaption>
-                                <div class="content" style="background: rgba(0, 0, 0,<?php echo $slider_opacity; ?>);">
-                                    <div class="container inner-content text-left">
-                                        <h1><?php echo esc_html( $slide_title ); ?></h1>
-                                        <p><?php echo esc_html( $slide_description ); ?></p>
-                                        <a href="<?php echo esc_url( $slide_btn_link ); ?>" class="boxed-btn"><?php echo esc_html( $slide_btn_text ); ?><i class="fa fa-long-arrow-right"></i></a>
+								<div class="content" style="background: rgba(35, 48, 73,<?php echo $slider_opacity; ?>);">
+                                    <div class="container inner-content text-left" >
+									<?php if ( ! empty( $title ) ) : ?>
+											<h1><?php echo esc_html( $title ); ?></h1>
+										<?php endif; ?>
+										<?php if ( ! empty( $text ) ) : ?>
+											<p><?php echo esc_html( $text ); ?></p>
+										<?php endif; ?>
+                                        <a href="<?php echo esc_url( $link ); ?>" class="boxed-btn"><?php echo esc_html( $button ); ?><i class="icofont icofont-long-arrow-right"></i></a>
                                     </div>
                                 </div>
                             </figcaption>
                         </figure>
                     </div>
+					<?php }} ?>
                 </div>
             </div>
         </div>

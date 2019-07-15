@@ -140,7 +140,7 @@ $selective_refresh = isset( $wp_customize->selective_refresh ) ? 'postMessage' :
 			
 		
 		}
-			//Pro feature
+		//Pro feature
 		class Startkit_services__section_upgrade extends WP_Customize_Control {
 			public function render_content() { ?>
 			<a class="customizer_service_upgrade_section up-to-pro" href="https://www.nayrathemes.com/startkit-pro/" target="_blank" style="display: none;"><?php _e('Upgrade to Pro','startkit'); ?></a>

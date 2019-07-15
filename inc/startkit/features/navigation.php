@@ -1,4 +1,48 @@
 <?php
+// Customizer tabs for slider section
+if ( ! function_exists( 'startkit_slider_manager_customize_register' ) ) :
+function startkit_slider_manager_customize_register( $wp_customize ) {
+	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
+
+		// Pricing Tables Tabs
+		$wp_customize->add_setting(
+			'startkit_slider_tabs', array(
+				'sanitize_callback' => 'sanitize_text_field',
+			)
+		);
+
+		$wp_customize->add_control(
+			new Cleverfox_Customize_Control_Tabs(
+				$wp_customize, 'startkit_slider_tabs', array(
+					'section' => 'slider_setting',
+					'tabs' => array(
+						'general' => array(
+							'nicename' => esc_html__( 'setting', 'startkit' ),
+							'icon' => 'cogs',
+							'controls' => array(
+								'hide_show_slider',
+								
+							),
+						),
+						'Content' => array(
+							'nicename' => esc_html__( 'Default', 'startkit' ),
+							'icon' => 'table',
+							'controls' => array(
+								'slider',
+								'startkit_slider_upgrade_to_pro',
+								'slider_opacity',
+							),
+						),
+					),
+					
+				)
+			)
+		);
+	}
+}
+add_action( 'customize_register', 'startkit_slider_manager_customize_register' );
+endif;
+
 // Customizer tabs for header social media & address
 
 function startkit_lite_social_customize_register( $wp_customize ) {
