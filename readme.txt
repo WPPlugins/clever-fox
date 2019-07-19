@@ -31,6 +31,9 @@ Clever Fox WordPress plugin is licensed under the GPL3 (https://www.gnu.org/lice
 
 
 == Changelog ==
+= 1.1.10 =
+* Resolve Hantus Testimonial Hide/Show Issue
+
 = 1.1.9 =
 * Added More Slides
 * Removed Unnecessary Images

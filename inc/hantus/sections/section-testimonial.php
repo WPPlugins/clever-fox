@@ -40,6 +40,7 @@
 	$testimonial_contents= get_theme_mod('testimonial_contents',$default_content);
 	$testimonial_background_setting= get_theme_mod('testimonial_background_setting',CLEVERFOX_PLUGIN_URL .'inc/hantus/images/testimonial/testimonial-bg.jpg');
 ?>
+<?php if($hide_show_testimonial == '1') { ?>
 <?php if ( ! empty( $testimonial_background_setting ) ) { ?>
  <section id="testimonial" class="section-padding" style="background: url('<?php echo esc_url($testimonial_background_setting); ?>') no-repeat center scroll/ 100% 100% ">
  <?php }else{ ?>
@@ -88,7 +89,7 @@
 		</section>
     </section>
 <?php
-	}
+	} }
 endif;
 if ( function_exists( 'hantus_lite_testimonial' ) ) {
 $section_priority = apply_filters( 'hantus_section_priority', 37, 'hantus_lite_testimonial' );
