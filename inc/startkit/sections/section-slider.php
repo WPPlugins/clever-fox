@@ -88,12 +88,11 @@ if ( ! function_exists( 'start_startkit_slider' ) ) :
                 </div>
             </div>
         </div>
-		<?php
+		<?php } ?>
+		</header>
+		<?php 
 		}
-	}
-
-endif;
-
+	endif;
 if ( function_exists( 'start_startkit_slider' ) ) {
 $section_priority = apply_filters( 'startkit_section_priority', 11, 'start_startkit_slider' );
 add_action( 'startkit_sections', 'start_startkit_slider', absint( $section_priority ) );

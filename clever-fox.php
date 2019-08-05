@@ -3,7 +3,7 @@
 Plugin Name: Clever Fox
 Plugin URI:
 Description: The Clever Fox plugin adds sections functionality to the Startkit theme and Others Nayra's Themes. This plugin for only startkit themes. Clever Fox is a plugin build to enhance the functionality of WordPress Theme made by Nayra Themes.
-Version: 1.1.12
+Version: 1.1.13
 Author: nayrathemes
 Author URI: https://nayrathemes.com
 Text Domain: clever-fox
@@ -38,6 +38,21 @@ function cleverfox_activate() {
 			 require_once('inc/startkit/typography_style.php');
 			 require_once('inc/startkit/features/section-typography.php');
 		}
+		
+		if ( 'StartBiz' == $theme->name){	
+			 require_once('inc/startkit/features/section-slider.php');
+			 require_once('inc/startkit/features/section-info.php');
+			 require_once('inc/startkit/features/section-service.php');
+			 require_once('inc/startkit/features/section-testimonial.php');
+			 require_once('inc/startkit/features/navigation.php');
+			 require_once('inc/startbiz/sections/section-slider.php');
+			 require_once('inc/startkit/sections/section-flash.php');
+			 require_once('inc/startkit/sections/section-service.php');
+			 require_once('inc/startkit/sections/section-testimonial.php');
+			 require_once('inc/startkit/typography_style.php');
+			 require_once('inc/startkit/features/section-typography.php');
+		}
+		
 		if( 'Hantus' == $theme->name){
 			require_once('inc/hantus/features/navigation.php');
 			require_once('inc/hantus/features/section-slider.php');
@@ -71,6 +86,21 @@ if ( 'StartKit' == $theme->name){
 	}
 }
 
+//StartBiz 
+if ( 'StartBiz' == $theme->name){	
+	register_activation_hook( __FILE__, 'cleverfox_install_function');
+	function cleverfox_install_function()
+	{	
+		$item_details_page = get_option('item_details_page'); 
+		if(!$item_details_page){
+			require_once('inc/startbiz/default-pages/upload-media.php');
+			require_once('inc/startkit/default-pages/home-page.php');
+			require_once('inc/startbiz/default-widgets/default-widget.php');
+			update_option( 'item_details_page', 'Done' );
+		}
+	}
+}
+
 //Hantus
 if ( 'Hantus' == $theme->name){
 	register_activation_hook( __FILE__, 'cleverfox_install_function');
@@ -90,8 +120,15 @@ if ( 'Hantus' == $theme->name){
 function cleverfox_startkit_home_page_sanitize_text( $input ) {
 		return wp_kses_post( force_balance_tags( $input ) );
 	}
+	
+//StartBiz Sainitize text
+function cleverfox_startbiz_home_page_sanitize_text( $input ) {
+		return wp_kses_post( force_balance_tags( $input ) );
+	}	
+	
 //Hantus Sainitize text
 function cleverfox_hantus_home_page_sanitize_text( $input ) {
 		return wp_kses_post( force_balance_tags( $input ) );
 	}
+
 ?>
