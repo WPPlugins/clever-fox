@@ -3,7 +3,7 @@
 Contributors: nayrathemes
 Tags: startkit, section
 Requires at least: 4.0
-Tested up to: 5.2.1
+Tested up to: 5.2.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -26,11 +26,16 @@ The Clever Fox plugin features include:
 
 == License ==
 
-Clever Fox WordPress plugin, Copyright (C) 2018 Nayra Themes
+Clever Fox WordPress plugin, Copyright (C) 2019 Nayra Themes
 Clever Fox WordPress plugin is licensed under the GPL3 (https://www.gnu.org/licenses/gpl-3.0.en.html).
 
 
 == Changelog ==
+= 1.1.15 =
+* Tested With WordPress 5.2.2
+* Copyright Changed
+
+
 = 1.1.13 =
 * Startbiz Theme Functionality Added
 
