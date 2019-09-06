@@ -10,26 +10,11 @@ if ( ! function_exists( 'start_startkit_slider' ) ) :
 	return apply_filters(
 		'startkit_get_slider_default', json_encode(
 			 array(
-				array(
-					"image_url" => CLEVERFOX_PLUGIN_URL .'inc/startkit/images/slider/slider01.jpg' ,
-					"link" => "#", "title" => "Strengths of Successful Businesses", 
-					"text" => "Randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anembarrassing hidden in the middle of text.", 
-					"text2" => "Explore More",
-					"id" => "customizer_repeater_00070" ), 
-					
 					array("image_url" => CLEVERFOX_PLUGIN_URL .'inc/startkit/images/slider/slider02.jpg',
 					"link" => "#", "title" => "Strengths of Successful Businesses", 
 					"text" => "Randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anembarrassing hidden in the middle of text.", 
 					"text2" => "Explore More",
 					"id" => "customizer_repeater_00071" ), 
-					
-					array(
-					"image_url" => CLEVERFOX_PLUGIN_URL .'inc/startkit/images/slider/slider03.jpg',
-					"link" => "#",
-					"title" => "Strengths of Successful Businesses", 
-					"text" => "Randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anembarrassing hidden in the middle of text.", 
-					"text2" => "Explore More",
-					"id" => "customizer_repeater_00072" ),
 			)
 		)
 	);
