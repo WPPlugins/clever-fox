@@ -2,7 +2,7 @@
 // Customizer tabs for header social media & address
 
 function startkit_lite_social_customize_register( $wp_customize ) {
-	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
+	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
 
 		
 		$wp_customize->add_setting(
@@ -12,7 +12,7 @@ function startkit_lite_social_customize_register( $wp_customize ) {
 		);
 
 		$wp_customize->add_control(
-			new startkit_Customize_Control_Tabs(
+			new Cleverfox_Customize_Control_Tabs(
 				$wp_customize, 'startkit_social_tabs', array(
 					'section' => 'header_setting',
 					'tabs' => array(
@@ -56,7 +56,7 @@ add_action( 'customize_register', 'startkit_lite_social_customize_register' );
 // Customizer tabs for header social media & address
 
 function startkit_lite_contact_customize_register( $wp_customize ) {
-	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
+	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
 
 		
 		$wp_customize->add_setting(
@@ -66,7 +66,7 @@ function startkit_lite_contact_customize_register( $wp_customize ) {
 		);
 
 		$wp_customize->add_control(
-			new startkit_Customize_Control_Tabs(
+			new Cleverfox_Customize_Control_Tabs(
 				$wp_customize, 'startkit_contact_tabs', array(
 					'section' => 'header_contact',
 					'tabs' => array(
@@ -109,7 +109,7 @@ add_action( 'customize_register', 'startkit_lite_contact_customize_register' );
 // Customizer tabs for header Search & cart
 
 function startkit_lite_search_customize_register( $wp_customize ) {
-	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
+	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
 
 		
 		$wp_customize->add_setting(
@@ -119,7 +119,7 @@ function startkit_lite_search_customize_register( $wp_customize ) {
 		);
 
 		$wp_customize->add_control(
-			new startkit_Customize_Control_Tabs(
+			new Cleverfox_Customize_Control_Tabs(
 				$wp_customize, 'startkit_search_tabs', array(
 					'section' => 'header_contact_cart',
 					'tabs' => array(
@@ -161,7 +161,7 @@ add_action( 'customize_register', 'startkit_lite_search_customize_register' );
 // book now button control tabs
 
 function startkit_lite_booknow_customize_register( $wp_customize ) {
-	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
+	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
 
 		
 		$wp_customize->add_setting(
@@ -171,7 +171,7 @@ function startkit_lite_booknow_customize_register( $wp_customize ) {
 		);
 
 		$wp_customize->add_control(
-			new startkit_Customize_Control_Tabs(
+			new Cleverfox_Customize_Control_Tabs(
 				$wp_customize, 'startkit_booknow_tabs', array(
 					'section' => 'header_booknow',
 					'tabs' => array(
@@ -205,7 +205,7 @@ add_action( 'customize_register', 'startkit_lite_booknow_customize_register' );
 // Customizer tabs for copyright_content
 
 function startkit_lite_copyright_content_customize_register( $wp_customize ) {
-	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
+	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
 
 		// Pricing Tables Tabs
 		$wp_customize->add_setting(
@@ -215,7 +215,7 @@ function startkit_lite_copyright_content_customize_register( $wp_customize ) {
 		);
 
 		$wp_customize->add_control(
-			new startkit_Customize_Control_Tabs(
+			new Cleverfox_Customize_Control_Tabs(
 				$wp_customize, 'startkit_copyrights_tabs', array(
 					'section' => 'footer_copyright',
 					'tabs' => array(
@@ -248,7 +248,7 @@ add_action( 'customize_register', 'startkit_lite_copyright_content_customize_reg
 
 // Customizer tabs for Payment
 function startkit_lite_payment_content_customize_register( $wp_customize ) {
-	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
+	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
 
 		// Pricing Tables Tabs
 		$wp_customize->add_setting(
@@ -258,7 +258,7 @@ function startkit_lite_payment_content_customize_register( $wp_customize ) {
 		);
 
 		$wp_customize->add_control(
-			new startkit_Customize_Control_Tabs(
+			new Cleverfox_Customize_Control_Tabs(
 				$wp_customize, 'startkit_copyright_tabs', array(
 					'section' => 'footer_icon',
 					'tabs' => array(
@@ -290,7 +290,7 @@ add_action( 'customize_register', 'startkit_lite_payment_content_customize_regis
 // Customizer tabs service
 
 function startkit_servicess_customize_register( $wp_customize ) {
-	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
+	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
 
 		// Pricing Tables Tabs
 		$wp_customize->add_setting(
@@ -300,7 +300,7 @@ function startkit_servicess_customize_register( $wp_customize ) {
 		);
 
 		$wp_customize->add_control(
-			new startkit_Customize_Control_Tabs(
+			new Cleverfox_Customize_Control_Tabs(
 				$wp_customize, 'startkit_servicess_tabs', array(
 					'section' => 'service_setting',
 					'tabs' => array(
@@ -342,7 +342,7 @@ add_action( 'customize_register', 'startkit_servicess_customize_register' );
 
 // Customizer testimonial
 function startkit_testimonial_customize_register( $wp_customize ) {
-	if ( class_exists( 'startkit_Customize_Control_Tabs' ) ) {
+	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
 
 		// Pricing Tables Tabs
 		$wp_customize->add_setting(
@@ -352,7 +352,7 @@ function startkit_testimonial_customize_register( $wp_customize ) {
 		);
 
 		$wp_customize->add_control(
-			new startkit_Customize_Control_Tabs(
+			new Cleverfox_Customize_Control_Tabs(
 				$wp_customize, 'startkit_testimonial_tabs', array(
 					'section' => 'testimonial_setting',
 					'tabs' => array(

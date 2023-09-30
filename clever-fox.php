@@ -3,7 +3,7 @@
 Plugin Name: Clever Fox
 Plugin URI:
 Description: The Clever Fox plugin adds sections functionality to the Startkit theme and Others Nayra's Themes. This plugin for only startkit themes. Clever Fox is a plugin build to enhance the functionality of WordPress Theme made by Nayra Themes.
-Version: 1.1.5
+Version: 1.1.6
 Author: nayrathemes
 Author URI: https://nayrathemes.com
 Text Domain: clever-fox
@@ -33,8 +33,7 @@ function cleverfox_activate() {
 			if ( class_exists( 'WP_Customize_Control' ) ) {
 				require_once('inc/startkit/custom-controls/controls/range-validator/range-control.php');	
 				require_once('inc/startkit/custom-controls/controls/select/select-control.php');
-				require_once('inc/startkit/custom-controls/Tabs/class/startkit-customize-control-tabs.php');
-				require_once('inc/startkit/custom-controls/category/category-dropdown-custom-control.php');
+				require_once('inc/custom-controls/Tabs/class/cleverfox-customize-control-tabs.php');
 			}
 		}
 		if( 'Hantus' == $theme->name){
@@ -58,7 +57,6 @@ function cleverfox_activate() {
 				require_once('inc/custom-controls/controls/range-validator/range-control.php');	
 				require_once('inc/custom-controls/controls/select/select-control.php');
 				require_once('inc/custom-controls/Tabs/class/cleverfox-customize-control-tabs.php');
-				require_once('inc/custom-controls/category/category-dropdown-custom-control.php');
 			}
 		}
 	}
