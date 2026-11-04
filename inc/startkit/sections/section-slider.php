@@ -1,85 +1,98 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * Slider section for the homepage.
  */
-if ( ! function_exists( 'start_startkit_slider' ) ) :
-
-	function start_startkit_slider() {
+if ( ! function_exists( 'startkit_slider_start' ) ) :
+	function startkit_slider_start() {
 		
-	function startkit_get_slider_default() {
-	return apply_filters(
-		'startkit_get_slider_default', json_encode(
-			 array(
-					array("image_url" => CLEVERFOX_PLUGIN_URL .'inc/startkit/images/slider/slider02.jpg',
-					"link" => "#", "title" => "Strengths of Successful Businesses", 
-					"text" => "Randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anembarrassing hidden in the middle of text.", 
-					"text2" => "Explore More",
-					"id" => "customizer_repeater_00071" ), 
-			)
-		)
-	);
-}
-		$default_content = null;
-		if ( current_user_can( 'edit_theme_options' ) ) {
-				$default_content = startkit_get_slider_default();
-			}
-		$slider							= get_theme_mod('slider',$default_content); 
-		$slider_opacity					= get_theme_mod('slider_opacity','0.3'); 
-		$hide_show_slider				= get_theme_mod('hide_show_slider','1'); 
-		
-		if($hide_show_slider == '1') {
-		?>
-	  <div class="row" id="lite-slite">
-            <div class="col-md-12">
-                <div class="header-slider">
-					<?php
-						if ( ! empty( $slider ) ) {
-						$allowed_html = array(
-						'br'     => array(),
-						'em'     => array(),
-						'strong' => array(),
-						'b'      => array(),
-						'i'      => array(),
-						);
-						$slider = json_decode( $slider );
-						foreach ( $slider as $slide_item ) {
-							$title = ! empty( $slide_item->title ) ? apply_filters( 'startkit_translate_single_string', $slide_item->title, 'slider section' ) : '';
-							$text = ! empty( $slide_item->text ) ? apply_filters( 'startkit_translate_single_string', $slide_item->text, 'slider section' ) : '';
-							$button = ! empty( $slide_item->text2) ? apply_filters( 'startkit_translate_single_string', $slide_item->text2,'Learn More' ) : 'Read More';
-							$link = ! empty( $slide_item->link ) ? apply_filters( 'startkit_translate_single_string', $slide_item->link, 'slider section' ) : '';
-							$image = ! empty( $slide_item->image_url ) ? apply_filters( 'startkit_translate_single_string', $slide_item->image_url, 'slider section' ) : '';
-					?>
-                    <div class="header-single-slider">
-                      <figure>
-							<?php if ( ! empty( $image ) ) : ?>
-                            <img src="<?php echo esc_url( $image ); ?>" <?php if ( ! empty( $title ) ) : ?> alt="<?php echo esc_attr( $title ); ?>" title="<?php echo esc_attr( $title ); ?>" <?php endif; ?> />
-							<?php endif; ?>
-                            <figcaption>
-								<div class="content" style="background: rgba(35, 48, 73,<?php echo $slider_opacity; ?>);">
-                                    <div class="container inner-content text-left" >
-									<?php if ( ! empty( $title ) ) : ?>
-											<h1><?php echo esc_html( $title ); ?></h1>
-										<?php endif; ?>
-										<?php if ( ! empty( $text ) ) : ?>
-											<p><?php echo esc_html( $text ); ?></p>
-										<?php endif; ?>
-                                        <a href="<?php echo esc_url( $link ); ?>" class="boxed-btn"><?php echo esc_html( $button ); ?><i class="icofont icofont-long-arrow-right"></i></a>
-                                    </div>
-                                </div>
-                            </figcaption>
-                        </figure>
+	$startkit_slider					= get_theme_mod('slider',startkit_get_slider_default()); 
+	$startkit_slider_opacity			= get_theme_mod('slider_opacity','0.6'); 
+	$startkit_hide_show_slider		= get_theme_mod('hide_show_slider','1'); 
+	
+	if($startkit_hide_show_slider == '1') {
+?>
+	  	<div id="slider" class="main-sliders startkit-slider">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="header-slider owl-carousel owl-theme">
+						<?php
+							if ( ! empty( $startkit_slider ) ) {
+							$startkit_allowed_html = array(
+							'br'     => array(),
+							'em'     => array(),
+							'strong' => array(),
+							'b'      => array(),
+							'i'      => array(),
+							);
+							$startkit_slider = json_decode( $startkit_slider );
+							foreach ( $startkit_slider as $startkit_slide_item ) {
+								$startkit_repeater_title = ! empty( $startkit_slide_item->title ) ? apply_filters( 'startkit_translate_single_string', $startkit_slide_item->title, 'slider section' ) : '';
+								$startkit_repeater_subtitle = ! empty( $startkit_slide_item->subtitle ) ? apply_filters( 'startkit_translate_single_string', $startkit_slide_item->subtitle, 'slider section' ) : '';
+								$startkit_repeater_text = ! empty( $startkit_slide_item->text ) ? apply_filters( 'startkit_translate_single_string', $startkit_slide_item->text, 'slider section' ) : '';
+								$startkit_repeater_button = ! empty( $startkit_slide_item->text2) ? apply_filters( 'startkit_translate_single_string', $startkit_slide_item->text2,'slider section' ) : '';
+								$startkit_repeater_link = ! empty( $startkit_slide_item->link ) ? apply_filters( 'startkit_translate_single_string', $startkit_slide_item->link, 'slider section' ) : '';
+								$startkit_repeater_image = ! empty( $startkit_slide_item->image_url ) ? apply_filters( 'startkit_translate_single_string', $startkit_slide_item->image_url, 'slider section' ) : '';
+								$startkit_repeater_image2 = ! empty( $startkit_slide_item->image_url2 ) ? apply_filters( 'startkit_translate_single_string', $startkit_slide_item->image_url2, 'slider section' ) : '';
+								$startkit_repeater_align = ! empty( $startkit_slide_item->slide_align ) ? apply_filters( 'startkit_translate_single_string', $startkit_slide_item->slide_align, 'slider section' ) : '';
+						?>
+						<div class="header-single-slider">
+							<figure>
+								<?php if ( ! empty( $startkit_repeater_image ) ) : ?>
+								<img src="<?php echo esc_url( $startkit_repeater_image ); ?>" <?php if ( ! empty( $startkit_repeater_title ) ) : ?> alt="<?php echo esc_attr( $startkit_repeater_title ); ?>" title="<?php echo esc_attr( $startkit_repeater_title ); ?>" <?php endif; ?> />
+								<?php endif; ?>
+								<div class="content" style="background: rgba(20, 20, 20,<?php echo esc_html($startkit_slider_opacity); ?>);">
+									<div class="slide-table">
+										<div class="slide-table-cell">                                        
+											<div class="container">
+												<div class="row slide-<?php echo esc_attr($startkit_repeater_align); ?>" >
+													<?php if ( ! empty( $startkit_repeater_image2 ) ) : ?>
+													<div class="col-md-7 my-auto">
+													<?php else : ?>
+													<div class="col-md-12 my-auto">
+													<?php endif; ?>
+														<div class="slide-content startkit">
+															<?php if ( ! empty( $startkit_repeater_subtitle ) ) : ?>
+																<h4 class="fadeInUp delay-1 animated"><?php echo esc_html( $startkit_repeater_subtitle ); ?></h4>
+															<?php endif; ?>
+															
+															<?php if ( ! empty( $startkit_repeater_title ) ) : ?>
+																<h1 class="fadeInUp delay-2 animated"><?php echo esc_html( $startkit_repeater_title ); ?></h1>
+															<?php endif; ?>
+															<?php if ( ! empty( $startkit_repeater_text ) ) : ?>
+																<p class="fadeInUp delay-3 animated"><?php echo esc_html( $startkit_repeater_text ); ?></p>
+															<?php endif; ?>
+															<?php if ( ! empty( $startkit_repeater_button ) ) : ?>
+																<a href="<?php echo esc_url( $startkit_repeater_link ); ?>" class="boxed-btn fadeInUp delay-4 animated"><?php echo esc_html( $startkit_repeater_button ); ?><i class="fa fa-long-arrow-right"></i></a>
+															<?php endif; ?>	
+														</div>
+													</div>
+													
+													<?php if ( ! empty( $startkit_repeater_image2 ) ) : ?>
+														<div class="col-md-5 my-auto mx-auto">
+															<div class="startkit-img flipInY delay-2 animated">
+																<img src="<?php echo esc_url( $startkit_repeater_image2 ); ?>" <?php if ( ! empty( $startkit_repeater_title ) ) : ?> alt="<?php echo esc_attr( $startkit_repeater_title ); ?>" title="<?php echo esc_attr( $startkit_repeater_title ); ?>" <?php endif; ?> />
+															</div>
+														</div>
+													<?php endif; ?>	
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</figure>
+						</div>
+						<?php }} ?>
                     </div>
-					<?php }} ?>
                 </div>
             </div>
         </div>
 		<?php } ?>
-		</header>
 		<?php 
 		}
 	endif;
-if ( function_exists( 'start_startkit_slider' ) ) {
-$section_priority = apply_filters( 'startkit_section_priority', 11, 'start_startkit_slider' );
-add_action( 'startkit_sections', 'start_startkit_slider', absint( $section_priority ) );
+if ( function_exists( 'startkit_slider_start' ) ) {
+$cleverfox_section_priority = apply_filters( 'startkit_section_priority', 11, 'startkit_slider_start' );
+add_action( 'startkit_sections', 'startkit_slider_start', absint( $cleverfox_section_priority ) );
 
 }

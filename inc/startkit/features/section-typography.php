@@ -1,10 +1,11 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 if ( ! function_exists( 'startkit_typography_customizer' ) ) :
  function startkit_typography_customizer( $wp_customize ) {
 $wp_customize->add_panel( 'startkit_typography_setting', array(
-		'priority'       => 134,
+		'priority'       => 25,
 		'capability'     => 'edit_theme_options',
-		'title'      => __('Typography','startkit'),
+		'title'      => __('Typography','clever-fox'),
 	) );
 	
 
@@ -14,7 +15,7 @@ $wp_customize->add_panel( 'startkit_typography_setting', array(
 $wp_customize->add_section(
 	'typography_setting' ,
 		array(
-		'title'      => __('Settings','startkit'),
+		'title'      => __('Settings','clever-fox'),
 		'panel' => 'startkit_typography_setting',
 		'priority'       => 1,
    	) );
@@ -30,7 +31,7 @@ $wp_customize->add_section(
 	$wp_customize->add_control( new Startkit_Customizer_Toggle_Control( $wp_customize, 
 	'hide_show_typography', 
 		array(
-			'label'	      => esc_html__( 'Enable Typography', 'startkit' ),
+			'label'	      => esc_html__( 'Enable Typography', 'clever-fox' ),
 			'section'     => 'typography_setting',
 			'settings'    => 'hide_show_typography',
 			'type'        => 'ios', // light, ios, flat
@@ -49,7 +50,7 @@ $font_weight = array('normal'=>'normal', 'italic'=>'Italic','oblique'=>'oblique'
 $wp_customize->add_section(
 	'Body_typography' ,
 		array(
-		'title'      => __('Body','startkit'),
+		'title'      => __('Body','clever-fox'),
 		'panel' => 'startkit_typography_setting',
 		'priority'       => 2,
    	) );
@@ -63,20 +64,20 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(
 		'body_typography_font_weight', array(
-				'label' => __('Font Style','spicepress'),
+				'label' => __('Font Style','clever-fox'),
 				'section' => 'Body_typography',
 				'setting' => 'body_typography_font_weight',
 				'choices'=>$font_weight,
-				'description'=>__('','startkit'),
-			))
+				'type'           => 'select',
+			)
 		);
 		// Body font size// 
 		$wp_customize->add_setting( 
 			'body_font_size' , 
 				array(
-				'default' => __( '16','startkit' ),
+				'default' => __( '16','clever-fox' ),
 				'capability'     => 'edit_theme_options',
 			) 
 		);
@@ -86,7 +87,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'Body_typography',
 				'settings' => 'body_font_size',
-				'label'    => __( 'Font Size','startkit' ),
+				'label'    => __( 'Font Size','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 10,
 					'max'    => 40,
@@ -101,7 +102,7 @@ $wp_customize->add_section(
 		$wp_customize->add_section(
 			'paragraph_typography' ,
 				array(
-				'title'      => __('Paragraph','startkit'),
+				'title'      => __('Paragraph','clever-fox'),
 				'panel' => 'startkit_typography_setting',
 				'priority'       => 2,
 			) );
@@ -115,21 +116,21 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(
 		'para_font_weight', array(
-				'label' => __('Font Style','startkit'),
+				'label' => __('Font Style','clever-fox'),
 				'section' => 'paragraph_typography',
 				'setting' => 'para_font_weight',
 				'choices'=>$font_weight,
-				'description'=>__('','startkit'),
-			))
+				'type'           => 'select',
+			)
 		);
 		
 		// paragraph font size// 
 		$wp_customize->add_setting( 
 			'paragraph_font_size' , 
 				array(
-				'default' => __( '16','startkit' ),
+				'default' => __( '16','clever-fox' ),
 				'capability'     => 'edit_theme_options',
 			) 
 		);
@@ -139,7 +140,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'paragraph_typography',
 				'settings' => 'paragraph_font_size',
-				'label'    => __( 'Font Size(px)','startkit' ),
+				'label'    => __( 'Font Size(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 20,
@@ -153,7 +154,7 @@ $wp_customize->add_section(
 		$wp_customize->add_setting( 
 			'paragraph_line_height' , 
 				array(
-				'default' => __( '16','startkit' ),
+				'default' => __( '16','clever-fox' ),
 				'capability'     => 'edit_theme_options',
 			) 
 		);
@@ -163,7 +164,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'paragraph_typography',
 				'settings' => 'paragraph_line_height',
-				'label'    => __( 'Line Height(px)','startkit' ),
+				'label'    => __( 'Line Height(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 60,
@@ -178,7 +179,7 @@ $wp_customize->add_section(
 		$wp_customize->add_section(
 			'H1_typography' ,
 				array(
-				'title'      => __('H1','startkit'),
+				'title'      => __('H1','clever-fox'),
 				'panel' => 'startkit_typography_setting',
 				'priority'       => 3,
 			) 
@@ -194,21 +195,21 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(
 		'h1_font_weight', array(
-				'label' => __('Font Style','startkit'),
+				'label' => __('Font Style','clever-fox'),
 				'section' => 'H1_typography',
 				'setting' => 'h1_font_weight',
 				'choices'=>$font_weight,
-				'description'=>__('','startkit'),
-			))
+				'type'           => 'select',
+			)
 		);
 		
 		// H1 font size// 
 		$wp_customize->add_setting( 
 			'h1_font_size' , 
 				array(
-				'default' => '40',
+				'default' => '36',
 				'capability'     => 'edit_theme_options',
 			) 
 		);
@@ -218,7 +219,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'H1_typography',
 				'settings' => 'h1_font_size',
-				'label'    => __( 'Font Size(px)','startkit' ),
+				'label'    => __( 'Font Size(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 45,
@@ -232,7 +233,7 @@ $wp_customize->add_section(
 		$wp_customize->add_setting( 
 			'h1_line_height' , 
 				array(
-				'default' => __( '50','startkit' ),
+				'default' => __( '46','clever-fox' ),
 				'capability'     => 'edit_theme_options',
 			) 
 		);
@@ -242,7 +243,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'H1_typography',
 				'settings' => 'h1_line_height',
-				'label'    => __( 'Line Height(px)','startkit' ),
+				'label'    => __( 'Line Height(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 70,
@@ -256,26 +257,27 @@ $wp_customize->add_section(
 		$wp_customize->add_setting( 
 			'h1_text_transform' , 
 				array(
-				'default' => 'lowercase',
+				'default' => 'capitalize',
 				'capability'     => 'edit_theme_options',
 			) 
 		);
 
-	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(
 	'h1_text_transform' , 
 		array(
-			'label'          => __( 'Text Transform', 'startkit' ),
+			'label'          => __( 'Text Transform', 'clever-fox' ),
 			'section'        => 'H1_typography',
 			'settings'   	 => 'h1_text_transform',
 			'choices'        => $font_transform,
-		)) 
+			'type'           => 'select',
+		) 
 	);
 	
 	//H2 typography
 		$wp_customize->add_section(
 			'H2_typography' ,
 				array(
-				'title'      => __('H2','startkit'),
+				'title'      => __('H2','clever-fox'),
 				'panel' => 'startkit_typography_setting',
 				'priority'       => 3,
 			) 
@@ -291,21 +293,21 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(
 		'h2_font_weight', array(
-				'label' => __('Font Style','startkit'),
+				'label' => __('Font Style','clever-fox'),
 				'section' => 'H2_typography',
 				'setting' => 'h2_font_weight',
 				'choices'=>$font_weight,
-				'description'=>__('','startkit'),
-			))
+				'type'           => 'select',
+			)
 		);
 		
 		// H2 font size// 
 		$wp_customize->add_setting( 
 			'h2_font_size' , 
 				array(
-				'default' => __( '36','startkit' ),
+				'default' => __( '32','clever-fox' ),
 				'capability'     => 'edit_theme_options',
 			) 
 		);
@@ -315,7 +317,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'H2_typography',
 				'settings' => 'h2_font_size',
-				'label'    => __( 'Font Size(px)','startkit' ),
+				'label'    => __( 'Font Size(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 45,
@@ -339,7 +341,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'H2_typography',
 				'settings' => 'h2_line_height',
-				'label'    => __( 'Line Height(px)','startkit' ),
+				'label'    => __( 'Line Height(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 70,
@@ -353,19 +355,20 @@ $wp_customize->add_section(
 		$wp_customize->add_setting( 
 			'h2_text_transform' , 
 				array(
-				'default' => 'lowercase',
+				'default' => 'capitalize',
 				'capability'     => 'edit_theme_options',
 			) 
 		);
 
-	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(
 	'h2_text_transform' , 
 		array(
-			'label'          => __( 'Text Transform', 'startkit' ),
+			'label'          => __( 'Text Transform', 'clever-fox' ),
 			'section'        => 'H2_typography',
 			'settings'   	 => 'h2_text_transform',
 			'choices'        => $font_transform,
-		)) 
+			'type'           => 'select',
+		) 
 	);
 	
 	
@@ -373,7 +376,7 @@ $wp_customize->add_section(
 		$wp_customize->add_section(
 			'H3_typography' ,
 				array(
-				'title'      => __('H3','startkit'),
+				'title'      => __('H3','clever-fox'),
 				'panel' => 'startkit_typography_setting',
 				'priority'       => 3,
 			) 
@@ -389,21 +392,21 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(
 		'h3_font_weight', array(
-				'label' => __('Font Style','startkit'),
+				'label' => __('Font Style','clever-fox'),
 				'section' => 'H3_typography',
 				'setting' => 'h3_font_weight',
 				'choices'=>$font_weight,
-				'description'=>__('','startkit'),
-			))
+				'type'           => 'select',
+			)
 		);
 		
 		// H3 font size// 
 		$wp_customize->add_setting( 
 			'h3_font_size' , 
 				array(
-				'default' => '24',
+				'default' => '28',
 				'capability'     => 'edit_theme_options',
 			) 
 		);
@@ -413,7 +416,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'H3_typography',
 				'settings' => 'h3_font_size',
-				'label'    => __( 'Font Size(px)','startkit' ),
+				'label'    => __( 'Font Size(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 35,
@@ -437,7 +440,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'H3_typography',
 				'settings' => 'h3_line_height',
-				'label'    => __( 'Line Height(px)','startkit' ),
+				'label'    => __( 'Line Height(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 50,
@@ -451,26 +454,27 @@ $wp_customize->add_section(
 		$wp_customize->add_setting( 
 			'h3_text_transform' , 
 				array(
-				'default' => 'lowercase',
+				'default' => 'capitalize',
 				'capability'     => 'edit_theme_options',
 			) 
 		);
 
-	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(
 	'h3_text_transform' , 
 		array(
-			'label'          => __( 'Text Transform', 'startkit' ),
+			'label'          => __( 'Text Transform', 'clever-fox' ),
 			'section'        => 'H3_typography',
 			'settings'   	 => 'h3_text_transform',
 			'choices'        => $font_transform,
-		)) 
+			'type'           => 'select',
+		) 
 	);
 		
 //H4 typography
 		$wp_customize->add_section(
 			'H4_typography' ,
 				array(
-				'title'      => __('H4','startkit'),
+				'title'      => __('H4','clever-fox'),
 				'panel' => 'startkit_typography_setting',
 				'priority'       => 3,
 			) 
@@ -486,21 +490,21 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(
 		'h4_font_weight', array(
-				'label' => __('Font Style','startkit'),
+				'label' => __('Font Style','clever-fox'),
 				'section' => 'H4_typography',
 				'setting' => 'h4_font_weight',
 				'choices'=>$font_weight,
-				'description'=>__('','startkit'),
-			))
+				'type'           => 'select',
+			)
 		);
 		
 		// H4 font size// 
 		$wp_customize->add_setting( 
 			'h4_font_size' , 
 				array(
-				'default' => __( '18','startkit' ),
+				'default' => __( '24','clever-fox' ),
 				'capability'     => 'edit_theme_options',
 			) 
 		);
@@ -510,7 +514,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'H4_typography',
 				'settings' => 'h4_font_size',
-				'label'    => __( 'Font Size(px)','startkit' ),
+				'label'    => __( 'Font Size(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 28,
@@ -534,7 +538,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'H4_typography',
 				'settings' => 'h4_line_height',
-				'label'    => __( 'Line Height(px)','startkit' ),
+				'label'    => __( 'Line Height(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 70,
@@ -548,19 +552,20 @@ $wp_customize->add_section(
 		$wp_customize->add_setting( 
 			'h4_text_transform' , 
 				array(
-				'default' => 'lowercase',
+				'default' => 'capitalize',
 				'capability'     => 'edit_theme_options',
 			) 
 		);
 
-	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(
 	'h4_text_transform' , 
 		array(
-			'label'          => __( 'Text Transform', 'startkit' ),
+			'label'          => __( 'Text Transform', 'clever-fox' ),
 			'section'        => 'H4_typography',
 			'settings'   	 => 'h4_text_transform',
 			'choices'        => $font_transform,
-		)) 
+			'type'           => 'select',
+		) 
 	);
 	
 	
@@ -568,7 +573,7 @@ $wp_customize->add_section(
 		$wp_customize->add_section(
 			'H5_typography' ,
 				array(
-				'title'      => __('H5','startkit'),
+				'title'      => __('H5','clever-fox'),
 				'panel' => 'startkit_typography_setting',
 				'priority'       => 3,
 			) 
@@ -584,21 +589,21 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(
 		'h5_font_weight', array(
-				'label' => __('Font Style','startkit'),
+				'label' => __('Font Style','clever-fox'),
 				'section' => 'H5_typography',
 				'setting' => 'h5_font_weight',
 				'choices'=>$font_weight,
-				'description'=>__('','startkit'),
-			))
+				'type'           => 'select',
+			)
 		);
 		
 		// H5 font size// 
 		$wp_customize->add_setting( 
 			'h5_font_size' , 
 				array(
-				'default' =>  __( '16','startkit' ),
+				'default' =>  __( '20','clever-fox' ),
 				'capability'     => 'edit_theme_options',
 			) 
 		);
@@ -608,7 +613,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'H5_typography',
 				'settings' => 'h5_font_size',
-				'label'    => __( 'Font Size(px)','startkit' ),
+				'label'    => __( 'Font Size(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 25,
@@ -632,7 +637,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'H5_typography',
 				'settings' => 'h5_line_height',
-				'label'    => __( 'Line Height(px)','startkit' ),
+				'label'    => __( 'Line Height(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 70,
@@ -646,19 +651,20 @@ $wp_customize->add_section(
 		$wp_customize->add_setting( 
 			'h5_text_transform' , 
 				array(
-				'default' => 'lowercase',
+				'default' => 'capitalize',
 				'capability'     => 'edit_theme_options',
 			) 
 		);
 
-	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(
 	'h5_text_transform' , 
 		array(
-			'label'          => __( 'Text Transform', 'startkit' ),
+			'label'          => __( 'Text Transform', 'clever-fox' ),
 			'section'        => 'H5_typography',
 			'settings'   	 => 'h5_text_transform',
 			'choices'        => $font_transform,
-		)) 
+			'type'           => 'select',
+		) 
 	);
 	
 	
@@ -666,7 +672,7 @@ $wp_customize->add_section(
 		$wp_customize->add_section(
 			'H6_typography' ,
 				array(
-				'title'      => __('H6','startkit'),
+				'title'      => __('H6','clever-fox'),
 				'panel' => 'startkit_typography_setting',
 				'priority'       => 3,
 			) 
@@ -682,21 +688,21 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(
 		'h6_font_weight', array(
-				'label' => __('Font Style','startkit'),
+				'label' => __('Font Style','clever-fox'),
 				'section' => 'H6_typography',
 				'setting' => 'h6_font_weight',
 				'choices'=>$font_weight,
-				'description'=>__('','startkit'),
-			))
+				'type'           => 'select',
+			)
 		);
 		
 		// H6 font size// 
 		$wp_customize->add_setting( 
 			'h6_font_size' , 
 				array(
-				'default' => __( '16','startkit' ),
+				'default' => __( '16','clever-fox' ),
 				'capability'     => 'edit_theme_options',
 			) 
 		);
@@ -706,7 +712,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'H6_typography',
 				'settings' => 'h6_font_size',
-				'label'    => __( 'Font Size(px)','startkit' ),
+				'label'    => __( 'Font Size(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 25,
@@ -720,7 +726,7 @@ $wp_customize->add_section(
 		$wp_customize->add_setting( 
 			'h6_line_height' , 
 				array(
-				'default' => '26',
+				'default' => '24',
 				'capability'     => 'edit_theme_options',				
 			) 
 		);
@@ -730,7 +736,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'H6_typography',
 				'settings' => 'h6_line_height',
-				'label'    => __( 'Line Height(px)','startkit' ),
+				'label'    => __( 'Line Height(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 70,
@@ -744,19 +750,20 @@ $wp_customize->add_section(
 		$wp_customize->add_setting( 
 			'h6_text_transform' , 
 				array(
-				'default' => 'lowercase',
+				'default' => 'capitalize',
 				'capability'     => 'edit_theme_options',
 			) 
 		);
 
-	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(
 	'h6_text_transform' , 
 		array(
-			'label'          => __( 'Text Transform', 'startkit' ),
+			'label'          => __( 'Text Transform', 'clever-fox' ),
 			'section'        => 'H6_typography',
 			'settings'   	 => 'h6_text_transform',
 			'choices'        => $font_transform,
-		)) 
+			'type'           => 'select',
+		) 
 	);
 	
 
@@ -764,7 +771,7 @@ $wp_customize->add_section(
 $wp_customize->add_section(
 	'menu_typography' ,
 		array(
-		'title'      => __('Menus','startkit'),
+		'title'      => __('Menus','clever-fox'),
 		'panel' => 'startkit_typography_setting',
 		'priority'       => 2,
    	) );
@@ -778,22 +785,22 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(
 				'menu_font_weight',
 				array(
-					'label' => __('Font Style','startkit'),
+					'label' => __('Font Style','clever-fox'),
 					'section' => 'menu_typography',
 					'setting' => 'menu_font_weight',
 					'choices'=>$font_weight,
-					'description'=>__('','startkit'),
-				))
+					'type'           => 'select',
+				)
 			);
 		
 		// menu font size// 
 		$wp_customize->add_setting( 
 			'menu_font_size' , 
 				array(
-				'default' =>  __('15','startkit'),
+				'default' =>  __('15','clever-fox'),
 				'capability'     => 'edit_theme_options',
 				
 			) 
@@ -804,7 +811,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'menu_typography',
 				'settings' => 'menu_font_size',
-				'label'    => __( 'Font Size(px)','startkit' ),
+				'label'    => __( 'Font Size(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 20,
@@ -824,21 +831,22 @@ $wp_customize->add_section(
 			) 
 		);
 
-	$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+	$wp_customize->add_control(
 	'menu_text_transform' , 
 		array(
-			'label'          => __( 'Text Transform', 'startkit' ),
+			'label'          => __( 'Text Transform', 'clever-fox' ),
 			'section'        => 'menu_typography',
 			'settings'   	 => 'menu_text_transform',
 			'choices'        => $font_transform,
-		)) 
+			'type'           => 'select',
+		) 
 	);
 	
 // Sections typography section
 $wp_customize->add_section(
 	'section_typography' ,
 		array(
-		'title'      => __('Sections','startkit'),
+		'title'      => __('Sections','clever-fox'),
 		'panel' => 'startkit_typography_setting',
 		'priority'       => 2,
    	) );
@@ -853,15 +861,15 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(
 				'section_tit_font_weight',
 				array(
-					'label' => __(' Title Font Style','startkit'),
+					'label' => __(' Title Font Style','clever-fox'),
 					'section' => 'section_typography',
 					'setting' => 'section_tit_font_weight',
 					'choices'=>$font_weight,
-					'description'=>__('','startkit'),
-				))
+					'type'           => 'select',
+				)
 			);
 		
 		// section title font size// 
@@ -879,7 +887,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'section_typography',
 				'settings' => 'section_tit_font_size',
-				'label'    => __( 'Title Font Size(px)','startkit' ),
+				'label'    => __( 'Title Font Size(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 50,
@@ -898,22 +906,22 @@ $wp_customize->add_section(
 				'sanitize_callback' =>  'sanitize_text_field',
 			)	
 		);
-		$wp_customize->add_control(new Cleverfox_Customizer_Select_Control($wp_customize,
+		$wp_customize->add_control(
 				'section_des_font_weight',
 				array(
-					'label' => __('Description Font Style','startkit'),
+					'label' => __('Description Font Style','clever-fox'),
 					'section' => 'section_typography',
 					'setting' => 'section_des_font_weight',
 					'choices'=>$font_weight,
-					'description'=>__('','startkit'),
-				))
+					'type'           => 'select',
+				)
 			);
 		
 		// section title font size// 
 		$wp_customize->add_setting( 
 			'section_desc_font_size' , 
 				array(
-				'default' => __( '16','startkit' ),
+				'default' => __( '16','clever-fox' ),
 				'capability'     => 'edit_theme_options',
 				
 			) 
@@ -924,7 +932,7 @@ $wp_customize->add_section(
 			array(
 				'section'  => 'section_typography',
 				'settings' => 'section_desc_font_size',
-				'label'    => __( 'Description Font Size(px)','startkit' ),
+				'label'    => __( 'Description Font Size(px)','clever-fox' ),
 				'input_attrs' => array(
 					'min'    => 1,
 					'max'    => 50,
@@ -937,4 +945,3 @@ $wp_customize->add_section(
 }
 add_action( 'customize_register', 'startkit_typography_customizer' );
 endif;
-?>

@@ -1,207 +1,221 @@
 <?php
-// Customizer tabs for header social media & address
-function hantus_social_customize_register( $wp_customize ) {
-	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
-		$wp_customize->add_setting(
-			'hantus_social_tabs', array(
-				'sanitize_callback' => 'sanitize_text_field',
-			)
-		);
-		$wp_customize->add_control(
-			new Cleverfox_Customize_Control_Tabs(
-				$wp_customize, 'hantus_social_tabs', array(
-					'section' => 'header_setting',
-					'tabs' => array(
-						'general' => array(
-							'nicename' => esc_html__( 'Setting', 'hantus' ),
-							'icon' => 'cogs',
-							'controls' => array(
-								'hide_show_social_icon',
-							),
-						),
-						'first' => array(
-							'nicename' => esc_html__( 'Timing', 'hantus' ),
-							'icon' => 'table',
-							'controls' => array(
-								'hantus_time_icon',
-								'hantus_timing'
-							),
-						),
-						'second' => array(
-							'nicename' => esc_html__( 'Social Icons', 'hantus' ),
-							'icon' => 'table',
-							'controls' => array(
-								'social_icons',
-							),
-						),
-					),
-				)
-			)
-		);
-	}
+if ( ! defined( 'ABSPATH' ) ) exit;
+// Customizer tabs for slider section
+if ( ! function_exists( 'hantus_slider_manager_customize_register' ) ) :
+function hantus_slider_manager_customize_register( $wp_customize ) {
+	
+	//  Setting Head
+	$wp_customize->add_setting(
+		'hdr_search_setting_head'
+			,array(
+			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'hantus_sanitize_text',
+		)
+	);
+
+	$wp_customize->add_control(
+	'hdr_search_setting_head',
+		array(
+			'type' => 'hidden',
+			'label' => __('Setting','clever-fox'),
+			'section' => 'header_contact_cart',
+			'priority' => 1,
+		)
+	);
+	
+	//  Search Head
+	$wp_customize->add_setting(
+		'hdr_search_head'
+			,array(
+			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'hantus_sanitize_text',
+		)
+	);
+
+	$wp_customize->add_control(
+	'hdr_search_head',
+		array(
+			'type' => 'hidden',
+			'label' => __('Search','clever-fox'),
+			'section' => 'header_contact_cart',
+			'priority' => 3,
+		)
+	);
+	
+	//  Setting Head
+	$wp_customize->add_setting(
+		'menu_contact_setting_head'
+			,array(
+			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'hantus_sanitize_text',
+		)
+	);
+
+	$wp_customize->add_control(
+	'menu_contact_setting_head',
+		array(
+			'type' => 'hidden',
+			'label' => __('Setting','clever-fox'),
+			'section' => 'header_menu_contact',
+			'priority' => 1,
+		)
+	);
+	
+	//  Contact Head
+	$wp_customize->add_setting(
+		'menu_contact_head'
+			,array(
+			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'hantus_sanitize_text',
+		)
+	);
+
+	$wp_customize->add_control(
+	'menu_contact_head',
+		array(
+			'type' => 'hidden',
+			'label' => __('Content','clever-fox'),
+			'section' => 'header_menu_contact',
+			'priority' => 3,
+		)
+	);
+	
+	//  Setting Head
+	$wp_customize->add_setting(
+		'blog_setting_head'
+			,array(
+			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'hantus_sanitize_text',
+		)
+	);
+
+	$wp_customize->add_control(
+	'blog_setting_head',
+		array(
+			'type' => 'hidden',
+			'label' => __('Setting','clever-fox'),
+			'section' => 'blog_setting',
+			'priority' => 1,
+		)
+	);
+	
+	//  Setting Head
+	$wp_customize->add_setting(
+		'blog_head'
+			,array(
+			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'hantus_sanitize_text',
+		)
+	);
+
+	$wp_customize->add_control(
+	'blog_head',
+		array(
+			'type' => 'hidden',
+			'label' => __('Header','clever-fox'),
+			'section' => 'blog_setting',
+			'priority' => 5,
+		)
+	);
+	
+	
+	//  Content Head
+	$wp_customize->add_setting(
+		'blog_content_head'
+			,array(
+			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'hantus_sanitize_text',
+		)
+	);
+
+	$wp_customize->add_control(
+	'blog_content_head',
+		array(
+			'type' => 'hidden',
+			'label' => __('Content','clever-fox'),
+			'section' => 'blog_setting',
+			'priority' => 9,
+		)
+	);
+	
+	
+	//  Setting Head
+	$wp_customize->add_setting(
+		'copyright_setting_head'
+			,array(
+			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'hantus_sanitize_text',
+		)
+	);
+
+	$wp_customize->add_control(
+	'copyright_setting_head',
+		array(
+			'type' => 'hidden',
+			'label' => __('Setting','clever-fox'),
+			'section' => 'footer_copyright',
+			'priority' => 1,
+		)
+	);
+	
+	//  Content Head
+	$wp_customize->add_setting(
+		'copyright_content_head'
+			,array(
+			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'hantus_sanitize_text',
+		)
+	);
+
+	$wp_customize->add_control(
+	'copyright_content_head',
+		array(
+			'type' => 'hidden',
+			'label' => __('Content','clever-fox'),
+			'section' => 'footer_copyright',
+			'priority' => 5,
+		)
+	);
+	
+	
+	//  Setting Head
+	$wp_customize->add_setting(
+		'footer_payment_setting_head'
+			,array(
+			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'hantus_sanitize_text',
+		)
+	);
+
+	$wp_customize->add_control(
+	'footer_payment_setting_head',
+		array(
+			'type' => 'hidden',
+			'label' => __('Setting','clever-fox'),
+			'section' => 'footer_icon',
+			'priority' => 1,
+		)
+	);
+	
+	//  Content Head
+	$wp_customize->add_setting(
+		'footer_payment_content_head'
+			,array(
+			'capability'     	=> 'edit_theme_options',
+			'sanitize_callback' => 'hantus_sanitize_text',
+		)
+	);
+
+	$wp_customize->add_control(
+	'footer_payment_content_head',
+		array(
+			'type' => 'hidden',
+			'label' => __('Content','clever-fox'),
+			'section' => 'footer_icon',
+			'priority' => 5,
+		)
+	);
+	
 }
-add_action( 'customize_register', 'hantus_social_customize_register' );
-
-// Customizer tabs for header social media & address
-function hantus_contact_customize_register( $wp_customize ) {
-	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
-
-		
-		$wp_customize->add_setting(
-			'hantus_contacts_tabs', array(
-				'sanitize_callback' => 'sanitize_text_field',
-			)
-		);
-
-		$wp_customize->add_control(
-			new Cleverfox_Customize_Control_Tabs(
-				$wp_customize, 'hantus_contacts_tabs', array(
-					'section' => 'header_contact',
-					'tabs' => array(
-						'general' => array(
-							'nicename' => esc_html__( 'Setting', 'hantus' ),
-							'icon' => 'cogs',
-							'controls' => array(
-								'hide_show_contact_infot',
-							),
-						),
-						'first' => array(
-							'nicename' => esc_html__( 'Email', 'hantus' ),
-							'icon' => 'table',
-							'controls' => array(
-								'header_email_icon',
-								'header_email',
-							),
-						),
-						'second' => array(
-							'nicename' => esc_html__( 'Phone', 'hantus' ),
-							'icon' => 'table',
-							'controls' => array(
-								'header_phone_icon',
-								'header_phone_number',
-							),
-						),
-						
-					),
-				)
-			)
-		);
-	}
-}
-add_action( 'customize_register', 'hantus_contact_customize_register' );
-
-// Customizer tabs for header Search & cart
-function hantus_search_customize_register( $wp_customize ) {
-	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
-		$wp_customize->add_setting(
-			'hantus_search_tabs', array(
-				'sanitize_callback' => 'sanitize_text_field',
-			)
-		);
-		$wp_customize->add_control(
-			new Cleverfox_Customize_Control_Tabs(
-				$wp_customize, 'hantus_search_tabs', array(
-					'section' => 'header_contact_cart',
-					'tabs' => array(
-						'general' => array(
-							'nicename' => esc_html__( 'Setting', 'hantus' ),
-							'icon' => 'cogs',
-							'controls' => array(
-								'search_header_setting',
-							),
-						),
-						'first' => array(
-							'nicename' => esc_html__( 'Search', 'hantus' ),
-							'icon' => 'table',
-							'controls' => array(
-								'header_search',
-							),
-						),
-					),
-				)
-			)
-		);
-	}
-}
-add_action( 'customize_register', 'hantus_search_customize_register' );
-
-// Customizer tabs for copyright_content
-
-function hantus_copyright_content_customize_register( $wp_customize ) {
-	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
-
-		// Pricing Tables Tabs
-		$wp_customize->add_setting(
-			'hantus_copyrights_tabs', array(
-				'sanitize_callback' => 'sanitize_text_field',
-			)
-		);
-
-		$wp_customize->add_control(
-			new Cleverfox_Customize_Control_Tabs(
-				$wp_customize, 'hantus_copyrights_tabs', array(
-					'section' => 'footer_copyright',
-					'tabs' => array(
-						'general' => array(
-							'nicename' => esc_html__( 'Settings', 'hantus' ),
-							'icon' => 'cogs',
-							'controls' => array(
-								'hide_show_copyright',
-							),
-						),
-						'first' => array(
-							'nicename' => esc_html__( 'Content', 'hantus' ),
-							'icon' => 'table',
-							'controls' => array(
-								'copyright_content',
-								'footer_background_setting',
-							),
-						),
-					),
-				)
-			)
-		);
-	}
-}
-add_action( 'customize_register', 'hantus_copyright_content_customize_register' );
-
-
-// Customizer tabs for Payment
-function hantus_payment_content_customize_register( $wp_customize ) {
-	if ( class_exists( 'Cleverfox_Customize_Control_Tabs' ) ) {
-
-		// Pricing Tables Tabs
-		$wp_customize->add_setting(
-			'hantus_payment_tabs', array(
-				'sanitize_callback' => 'sanitize_text_field',
-			)
-		);
-
-		$wp_customize->add_control(
-			new Cleverfox_Customize_Control_Tabs(
-				$wp_customize, 'hantus_payment_tabs', array(
-					'section' => 'footer_icon',
-					'tabs' => array(
-						'general' => array(
-							'nicename' => esc_html__( 'Settings', 'hantus' ),
-							'icon' => 'cogs',
-							'controls' => array(
-								'hide_show_payment',
-							),
-						),
-						'first' => array(
-							'nicename' => esc_html__( 'Content', 'hantus' ),
-							'icon' => 'table',
-							'controls' => array(
-								'footer_Payment_icon',
-							),
-						),
-					),
-				)
-			)
-		);
-	}
-}
-
-add_action( 'customize_register', 'hantus_payment_content_customize_register' );
-?>
+add_action( 'customize_register', 'hantus_slider_manager_customize_register' );
+endif;
